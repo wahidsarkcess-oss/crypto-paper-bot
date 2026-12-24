@@ -10,4 +10,5 @@
 | Night shift (sheet 8) | Lead | written, tested on made-up prices |
 | Put the project online and download real prices | Lead | done |
 | Test the first four rules on real prices | Backtest | done, none passed |
+| Write and test a second batch of four rules | Lead | done, none passed |
 | Allow a rule to trade on paper | You | later, only if one passes |

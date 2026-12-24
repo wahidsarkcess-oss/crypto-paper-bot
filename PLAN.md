@@ -124,8 +124,16 @@ which is hard on rules that only buy. Figures are after costs, from `reports/res
 | trend | +9.9% | 43 | -4.2% | -0.92 | killed |
 | bounce | -17.4% | not opened | | | killed |
 
-Breakout looked excellent on the old prices and did nothing on the new ones. That is what the
-unseen part is for. These rules are not tuned again. A new rule should not be shaped by how the
+| month_trend | +124.3% | 336 | -4.6% | -0.33 | killed |
+| surge | +163.9% | 121 | -2.1% | -0.12 | killed |
+| dip | -16.6% | not opened | | | killed |
+| panic | -10.9% | not opened | | | killed |
+
+The last four are the second batch, written down in `reports/batch-2.md` before they were run.
+
+Breakout, month_trend and surge looked excellent on the old prices and did nothing on the new
+ones. That is what the unseen part is for. There is no third batch on these same prices: they have
+been looked at too often for a pass to mean much. These rules are not tuned again. A new rule should not be shaped by how the
 unseen years turned out.
 
 Binance refuses its newest funding figures to GitHub's machines, so a rule that needs funding
