@@ -1,0 +1,19 @@
+name: Price check
+on:
+  workflow_dispatch:
+  push:
+    paths: ["data/*.py"]
+permissions:
+  contents: write
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m data.check
+      - if: always()
+        run: sh bot/save.sh "Price check"

@@ -12,7 +12,7 @@ from backtest.view import STEP, Candle, Series
 from bot import night
 from bot.owner import act
 from bot.runner import active_rules, main, run
-from data import fetch, scan, store
+from data import check, fetch, scan, store
 from risk.approve import approve, is_approved
 from risk.settings import load
 from risk.wall import Wall
@@ -221,6 +221,15 @@ class FetchTest(unittest.TestCase):
         self.assertEqual(got.candles, PRICES["BTC"][:-1])
         self.assertEqual(got.funding, FUND["BTC"])
         self.assertIn("0 missing", notes[0])
+
+    def test_price_check_report(self):
+        root = project()
+        prices = {k: v[:500] + v[503:] for k, v in PRICES.items()}
+        notes = fetch.download(root, S.markets, 0.3, self.now, FakeWeb(prices, FUND))
+        text = check.report(root, notes, self.now)
+        self.assertIn(F.when(at(500)) + " (3)", text)
+        self.assertIn("No rule was run", text)
+        self.assertEqual(F.rows(root / "reports" / "trials.csv"), [])
 
     def test_blocked_funding_is_reported_not_invented(self):
         root = project()
