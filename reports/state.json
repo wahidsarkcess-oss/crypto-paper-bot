@@ -1,0 +1,20 @@
+{
+ "last_t": 1798128000000,
+ "frozen": false,
+ "updated": "2026-12-24 22:00",
+ "started": "2026-12-24 22:00",
+ "desk": {
+  "cash": 1000.0,
+  "pending": [],
+  "marks": {
+   "BTC": 48581.21,
+   "ETH": 1548.71
+  },
+  "day": 20811,
+  "day_start": 1000.0,
+  "peak": 1000.0,
+  "positions": []
+ },
+ "equity": 1000.0,
+ "closed": []
+}
