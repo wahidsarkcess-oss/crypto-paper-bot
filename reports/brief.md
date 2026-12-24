@@ -1,4 +1,4 @@
-# Brief, 2026-12-24 22:07
+# Brief, 2026-12-24 22:15
 
 Paper money only. Paper results are not a promise of profit.
 
@@ -14,10 +14,13 @@ Nothing.
 
 ## Tests
 
-- dip: killed, loses money after costs on the first 70%
-- month_trend: killed, loses money on unseen prices; t-stat -0.33, needs above 3; deflated Sharpe 0.00, needs above 0.95
-- panic: killed, loses money after costs on the first 70%
-- surge: killed, loses money on unseen prices; t-stat -0.12, needs above 3; deflated Sharpe 0.00, needs above 0.95
+- No new rules to test.
+
+## Watching, no trades
+
+- breakout: 0 finished trades, +0.00%, too early
+- month_trend: 0 finished trades, +0.00%, too early
+- surge: 0 finished trades, +0.00%, too early
 
 ## Data
 
