@@ -1,0 +1,26 @@
+# Your answers, in one place. Only you change this file.
+# No agent may edit it: see .claude/settings.json.
+
+[confirmed_by_owner]            # the owner's own answers, Dec 24 2026
+markets = ["BTC", "ETH"]
+timeframe = "4h"
+paper_money_usd = 1000
+risk_per_trade_pct = 0.5        # 0.5% of the account, $5 at the start
+
+[from_the_guide]                # sheets 5 and 6
+max_open_trades = 3
+daily_loss_stop_pct = 2.0
+drawdown_freeze_multiple = 1.5  # times the worst drop seen in the backtest
+min_t_stat = 3.0
+min_trades = 100
+min_deflated_sharpe = 0.95
+slippage_bps_per_side = 10
+unseen_share = 0.30             # the last 30% of the data, opened once per rule
+
+[to_be_proven]                  # chosen for you, not checked against real use yet
+fee_bps_per_side = 10           # 0.10% a trade each way
+price_source = "Binance public prices"
+backup_price_source = "Kraken public prices"
+
+[fixed]
+mode = "paper"                  # the only mode; there is no live mode

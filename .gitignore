@@ -1,0 +1,11 @@
+.env
+.env.*
+data/*
+!data/.gitkeep
+!data/*.py
+!data/holdout/
+data/holdout/*
+!data/holdout/.gitkeep
+__pycache__/
+.venv/
+.claude/settings.local.json

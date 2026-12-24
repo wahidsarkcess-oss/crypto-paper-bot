@@ -1,0 +1,19 @@
+name: Paper bot
+on:
+  schedule:
+    - cron: "11 0,4,8,12,16,20 * * *"   # 11 minutes after each 4-hour candle closes (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m bot.runner
+      - if: always()
+        run: sh bot/save.sh "Paper bot run"

@@ -1,0 +1,34 @@
+name: Owner buttons
+on:
+  workflow_dispatch:
+    inputs:
+      button:
+        description: What to do
+        type: choice
+        required: true
+        options: [stop, resume, approve-limits, allow-rule]
+      rule:
+        description: Rule name (only for allow-rule)
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: owner
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUTTON: ${{ inputs.button }}
+      RULE: ${{ inputs.rule }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m bot.owner "$BUTTON" "$RULE"
+      - run: sh bot/save.sh "Owner button"
+      # Stop acts now, not at the next 4-hour run.
+      - if: inputs.button == 'stop'
+        run: python3 -m bot.runner
+      - if: always()
+        run: sh bot/save.sh "Paper bot run"

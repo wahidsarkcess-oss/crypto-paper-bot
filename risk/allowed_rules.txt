@@ -1,0 +1,2 @@
+# Rules the owner has allowed to trade on paper, one name per line.
+# Empty means the bot places no trades.

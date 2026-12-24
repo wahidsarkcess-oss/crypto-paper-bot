@@ -1,0 +1,11 @@
+# Crypto paper bot
+
+A learning project that tests simple Bitcoin and Ethereum trading rules on past prices, and
+trades the few that pass with **paper money only**. It has no real-money mode, no exchange
+login and no keys.
+
+- `PLAN.md`: how it works, what it cannot do, and why most rules are expected to fail
+- `HOW-TO.md`: how to read the reports and use the buttons
+- `reports/`: every idea, test and paper trade, good or bad
+
+Nothing here is financial advice, and a paper result is not a promise of profit.
