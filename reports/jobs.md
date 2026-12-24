@@ -11,4 +11,5 @@
 | Put the project online and download real prices | Lead | done |
 | Test the first four rules on real prices | Backtest | done, none passed |
 | Write and test a second batch of four rules | Lead | done, none passed |
+| Watch breakout, month_trend and surge on new prices, no trades | Night shift | running, first figures due Dec 26 2026 |
 | Allow a rule to trade on paper | You | later, only if one passes |
