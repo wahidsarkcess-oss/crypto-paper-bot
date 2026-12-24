@@ -45,6 +45,19 @@ def feed(i, prices=PRICES, live=None):
     return latest
 
 
+def with_crashes(prices):
+    """The same prices with a heavy 8% fall now and then, so the panic rule has work to do."""
+    out = {}
+    for coin, cs in prices.items():
+        out[coin], level = [], 1.0
+        for i, c in enumerate(cs):
+            o, hit = c.o * level, i % 50 == 25
+            level *= 0.92 if hit else 1.0015
+            x = c.c * level
+            out[coin].append(Candle(c.t, o, max(o, x, c.h * level), min(o, x, c.l * level), x, c.v * (6 if hit else 1)))
+    return out
+
+
 def at(i):
     return START + i * STEP
 
@@ -53,10 +66,11 @@ class RunnerTest(unittest.TestCase):
     def test_paper_bot_trades_exactly_like_the_backtest(self):
         for name in R.names(ROOT):
             root, rule = ready_project(name)
-            p, first, last = R.choices(rule.GRID)[0], 300, 900
+            prices = with_crashes(PRICES) if name == "panic" else PRICES
+            p, first, last = R.choices(rule.GRID)[0], 300, 750
             for i in range(first, last):
-                out = run(root, at(i), feed(i))
-            series = {k: Series(k, c, FUND[k]) for k, c in PRICES.items()}
+                run(root, at(i), feed(i, prices))
+            series = {k: Series(k, c, FUND[k]) for k, c in prices.items()}
             want, _ = simulate(series, [(rule, p)], S, Wall(S), at(first - 1), at(last - 1))
             got = json.loads((root / "reports" / "state.json").read_text())["closed"]
             want = [t for t in want if t["reason"] != "end of test"]

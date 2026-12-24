@@ -51,7 +51,7 @@ class ViewTest(unittest.TestCase):
 
 class RuleTest(unittest.TestCase):
     def test_all_rules_load(self):
-        self.assertEqual(R.names(ROOT), ["bounce", "breakout", "funding", "trend"])
+        self.assertEqual(R.names(ROOT), sorted(["bounce", "breakout", "funding", "trend", "dip", "month_trend", "panic", "surge"]))
         for n in R.names(ROOT):
             R.load(ROOT / "strategies" / f"{n}.py")
 
@@ -159,15 +159,18 @@ class StatsTest(unittest.TestCase):
         few, many = deflated_sharpe(xs, [0.01, -0.01]), deflated_sharpe(xs, [0.01, -0.01] * 100)
         self.assertGreater(few, many)
         self.assertGreater(deflated_sharpe(xs, [0.0]), few)
+        self.assertAlmostEqual(deflated_sharpe(xs, [0.01, -0.01], 198), deflated_sharpe(xs, [0.01, -0.01] * 100), places=2)
 
 
 class GateTest(unittest.TestCase):
     def test_full_run_logs_everything_and_opens_unseen_prices_once(self):
         root = project(6000, seed=5, trend=0.35)
-        self.assertEqual(untested(root), ["bounce", "breakout", "funding", "trend"])
+        self.assertEqual(untested(root), R.names(ROOT))
         r = run_test(root, "breakout")
         log = F.rows(root / "reports" / "trials.csv")
         self.assertEqual(sum(x["status"] == "TRIED" for x in log), 4)
+        if "unseen" in r:                 # every setting of every rule in the batch is counted
+            self.assertEqual(r["tries_counted"], sum(len(R.choices(R.load(root / "strategies" / f"{n}.py").GRID)) for n in R.names(root)))
         self.assertEqual(log[-1]["status"], r["status"])
         self.assertEqual(len(F.rows(root / "reports" / "unseen_opened.csv")), 1)
         self.assertNotIn("breakout", untested(root))

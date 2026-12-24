@@ -90,7 +90,8 @@ def test_rule(root, name, now_ms=None) -> dict:
     end = max(x.candles[-1].t for x in series.values()) + 1
     trades, curve, m = _run(series, rule, p, s, split, end)
     tried = [float(r["daily_sharpe"]) for r in F.rows(log) if r["status"] == "TRIED"]
-    dsr = deflated_sharpe(daily_returns(curve, s.paper_money), tried)
+    planned = _planned(root, name)
+    dsr = deflated_sharpe(daily_returns(curve, s.paper_money), tried, planned)
     problems = recheck(series, rule, p, s, split, end, trades)
 
     fails = [text for bad, text in (
@@ -106,7 +107,7 @@ def test_rule(root, name, now_ms=None) -> dict:
     top = sorted((t["pnl"] for t in trades), reverse=True)
     result = {
         "rule": name, "line": rule.LINE, "status": status, "reason": reason, "settings": p,
-        "rule_hash": rule.hash, "tries_counted": len(tried), "deflated_sharpe": dsr,
+        "rule_hash": rule.hash, "tries_counted": len(tried) + planned, "deflated_sharpe": dsr,
         "tuning": tuning, "unseen": m, "recheck_problems": problems,
         "profit_by_coin": {c: round(sum(t["pnl"] for t in trades if t["coin"] == c), 2) for c in s.markets},
         "profit_without_best_5_trades": round(sum(top[5:]), 2), "trades": trades}
@@ -121,6 +122,18 @@ def test_rule(root, name, now_ms=None) -> dict:
             "trades_per_day": f"{m['trades'] / max(m['days'], 1):.4f}",
             "cost_per_trade_pct": f"{m['cost_per_trade_pct']:.4f}"}])
     return result
+
+
+def _planned(root, name) -> int:
+    """Settings of the other rules still waiting for their test."""
+    n = 0
+    for other in untested(root):
+        if other != name:
+            try:
+                n += len(R.choices(R.load(Path(root) / "strategies" / f"{other}.py").GRID))
+            except (R.BadRule, SyntaxError):
+                pass
+    return n
 
 
 def untested(root) -> list[str]:

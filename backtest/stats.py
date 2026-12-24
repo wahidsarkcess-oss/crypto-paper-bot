@@ -42,11 +42,12 @@ def worst_drop(curve, start_equity) -> float:
     return worst
 
 
-def deflated_sharpe(xs, tried_sharpes) -> float:
+def deflated_sharpe(xs, tried_sharpes, planned=0) -> float:
     """Chance the result is better than the best of that many lucky tries.
 
     Bailey and Lopez de Prado, "The Deflated Sharpe Ratio" (2014). The spread between
-    tries is never taken as smaller than pure chance would give.
+    tries is never taken as smaller than pure chance would give. `planned` counts settings
+    of other rules that are waiting for their test, so the order of a batch cannot matter.
     """
     n = len(xs)
     if n < 30:
@@ -56,10 +57,10 @@ def deflated_sharpe(xs, tried_sharpes) -> float:
         return 0.0
     skew = fmean([((x - mean) / sd) ** 3 for x in xs])
     kurt = fmean([((x - mean) / sd) ** 4 for x in xs])
-    sr, tries = mean / sd, len(tried_sharpes)
+    sr, tries = mean / sd, len(tried_sharpes) + planned
     bar = 0.0
     if tries > 1:
-        spread = math.sqrt(max(stdev(tried_sharpes) ** 2, 1 / n))
+        spread = math.sqrt(max(stdev(tried_sharpes) ** 2 if len(tried_sharpes) > 1 else 0, 1 / n))
         bar = spread * ((1 - EULER) * N.inv_cdf(1 - 1 / tries) + EULER * N.inv_cdf(1 - 1 / (tries * math.e)))
     under = 1 - skew * sr + (kurt - 1) / 4 * sr * sr
     return N.cdf((sr - bar) * math.sqrt(n - 1) / math.sqrt(under)) if under > 0 else 0.0
