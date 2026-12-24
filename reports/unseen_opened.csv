@@ -1,0 +1,4 @@
+rule,date,rule_hash,settings
+breakout,2026-12-24 21:57,971a5da8f9f80bd3,"{""high_of"": 20, ""busy"": 1.5, ""stop_atr"": 2.0}"
+funding,2026-12-24 21:57,5d6bd7840f127cf6,"{""rank_below"": 0.05, ""stop_atr"": 3.0}"
+trend,2026-12-24 21:57,6095569004a454c5,"{""fast"": 20, ""slow"": 50, ""busy"": 1.5, ""stop_atr"": 2.0}"
