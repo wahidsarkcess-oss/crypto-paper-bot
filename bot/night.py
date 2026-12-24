@@ -67,7 +67,10 @@ def brief(root, now_ms, notes=(), ideas=(), results=(), errors=()) -> str:
             asks.append(f"Ask Claude for the Skeptic's check of {w['rule']}. It passed the number tests.")
     if (root / "STOP.flag").exists():
         asks.insert(0, "The STOP switch is on. Delete STOP.flag when you want the bot to go on.")
-    if not is_approved(root):
+    stamped = (root / "risk" / "APPROVED").exists()
+    if allowed and not stamped:
+        asks.insert(0, "Press Approve limits. The bot opens no trades until you do.")
+    elif stamped and not is_approved(root):
         asks.insert(0, "The risk folder changed. If that was you, press Approve limits. If not, look at it.")
 
     lines = [f"# Brief, {F.when(now_ms)}", "", "Paper money only. Paper results are not a promise of profit.", "",

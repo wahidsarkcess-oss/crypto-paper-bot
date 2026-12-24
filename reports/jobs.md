@@ -8,5 +8,6 @@
 | Risk Wall (sheet 6) | Lead | written, tested, not approved yet |
 | Paper bot (sheet 7) | Lead | written, tested on made-up prices |
 | Night shift (sheet 8) | Lead | written, tested on made-up prices |
-| Put the project online and download real prices | You | waiting for you |
+| Put the project online and download real prices | Lead | done |
+| Test the first four rules on real prices | Backtest | done, none passed |
 | Allow a rule to trade on paper | You | later, only if one passes |

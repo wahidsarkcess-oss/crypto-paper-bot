@@ -111,6 +111,26 @@ Probably little or nothing, and that is the honest result.
 
 If nothing passes, the bot runs, logs its checks and places no trades. The bar stays where it is.
 
+### First real results, Dec 24 2026
+
+Binance prices from Aug 17 2017 to Dec 24 2026, 20,484 candles a coin, 16 missing and left
+missing. The unseen part starts Mar 4 2024. Bitcoin fell about 29% and Ethereum about 58% in it,
+which is hard on rules that only buy. Figures are after costs, from `reports/results/`.
+
+| Rule | First 70% | Unseen trades | Unseen return | Unseen t-stat | Answer |
+|---|---|---|---|---|---|
+| breakout | +197.9% | 166 | +0.4% | 0.10 | killed |
+| funding | +27.9% | 183 | -7.7% | -1.50 | killed |
+| trend | +9.9% | 43 | -4.2% | -0.92 | killed |
+| bounce | -17.4% | not opened | | | killed |
+
+Breakout looked excellent on the old prices and did nothing on the new ones. That is what the
+unseen part is for. These rules are not tuned again. A new rule should not be shaped by how the
+unseen years turned out.
+
+Binance refuses its newest funding figures to GitHub's machines, so a rule that needs funding
+could be tested but not traded live.
+
 ### What the made-up prices showed
 
 This checks the code and the gates. It says nothing about real markets.

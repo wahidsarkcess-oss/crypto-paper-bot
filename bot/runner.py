@@ -59,7 +59,9 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
     desk = Desk(s, Wall(s), on_fill=lambda **k: fills.append(k), on_block=lambda **k: decisions.append(k))
     desk.limits_approved = is_approved(root)
     if not desk.limits_approved:
-        notes.append("the risk folder changed since you approved it, so there are no new trades")
+        changed = (root / "risk" / "APPROVED").exists()
+        notes.append(("the risk folder changed since you approved it" if changed else
+                      "the limits are not approved yet") + ", so there are no new trades")
     # The strictest comparison: the smallest worst drop among the rules in use.
     desk.worst_test_drawdown = min((d for _, _, d in ready), default=None)
 

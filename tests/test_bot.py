@@ -280,6 +280,18 @@ class NightTest(unittest.TestCase):
         self.assertEqual(night.main(root, now + STEP, dl), 0)     # next night: nothing is tested twice
         self.assertEqual(len(F.rows(root / "reports" / "trials.csv")), tries)
 
+    def test_brief_asks_for_approval_only_when_it_matters(self):
+        root, _ = ready_project()
+        self.assertNotIn("Approve limits", night.brief(root, at(1)))
+        with open(root / "risk" / "setup.toml", "a") as f:
+            f.write("# edited\n")
+        self.assertIn("The risk folder changed", night.brief(root, at(1)))
+        (root / "risk" / "APPROVED").unlink()
+        self.assertIn("Press Approve limits", night.brief(root, at(1)))
+        fresh = project()
+        (fresh / "risk" / "APPROVED").unlink()
+        self.assertNotIn("Approve limits", night.brief(fresh, at(1)))
+
     def test_failed_download_is_in_the_brief(self):
         def down(*a):
             raise store.DataError("no answer")
