@@ -12,6 +12,7 @@ from statistics import fmean
 
 from backtest import files as F
 from backtest.backtest import test_rule, untested
+from bot import watch
 from data import fetch, scan, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -46,7 +47,7 @@ def review(root) -> list[tuple]:
     return out
 
 
-def brief(root, now_ms, notes=(), ideas=(), results=(), errors=()) -> str:
+def brief(root, now_ms, notes=(), ideas=(), results=(), errors=(), watched=None) -> str:
     root = Path(root)
     reports, s = root / "reports", load_settings(root)
     state = json.loads((reports / "state.json").read_text()) if (reports / "state.json").exists() else None
@@ -65,6 +66,9 @@ def brief(root, now_ms, notes=(), ideas=(), results=(), errors=()) -> str:
             asks.append(f"Allow {w['rule']} to trade on paper? It passed every test (t-stat {w['t_stat']}, {w['trades']} trades).")
         else:
             asks.append(f"Ask Claude for the Skeptic's check of {w['rule']}. It passed the number tests.")
+    for name, r in (watched["rules"] if watched else {}).items():
+        if r["looks"] and r["looks"][-1]["answer"] == "PASS":
+            asks.append(f"Look at {name}: it passed its watch on new prices. Ask Claude for the Skeptic's check.")
     if (root / "STOP.flag").exists():
         asks.insert(0, "The STOP switch is on. Delete STOP.flag when you want the bot to go on.")
     stamped = (root / "risk" / "APPROVED").exists()
@@ -91,6 +95,12 @@ def brief(root, now_ms, notes=(), ideas=(), results=(), errors=()) -> str:
         lines.append(f"- Blocked by the Risk Wall: {len(blocked)}. Latest: {blocked[-1][17:]}")
     lines += ["", "## Tests", ""]
     lines += [f"- {r['rule']}: {r['status'].lower()}, {r['reason']}" for r in results] or ["- No new rules to test."]
+    if watched:
+        lines += ["", "## Watching, no trades", ""]
+        for name, r in watched["rules"].items():
+            answer = r["looks"][-1]["answer"].lower() if r["looks"] else "too early"
+            lines.append(f"- {name}: {r['closed']} finished trades, {r['now']['return_pct']:+.2f}%, {answer}")
+        lines += [f"- PROBLEM: {x}" for x in watched["problems"]]
     if ideas:
         lines += ["", "## New ideas", ""] + [f"- {i['market']} {i['setup']}: {i['reason']}" for i in ideas]
     if notes or errors:
@@ -102,11 +112,15 @@ def brief(root, now_ms, notes=(), ideas=(), results=(), errors=()) -> str:
 
 def main(root, now_ms=None, download=fetch.download) -> int:
     root, now_ms = Path(root), now_ms or int(time.time() * 1000)
-    s, notes, ideas, results, errors = load_settings(root), [], [], [], []
+    s, notes, ideas, results, errors, watched = load_settings(root), [], [], [], [], None
     try:
         notes = download(root, s.markets, s.unseen_share, now_ms)
         # The scan looks at the newest candles only and records no outcomes.
         ideas = scan.scan(root, {c: store.load(root, c, unseen=True) for c in s.markets}, now_ms)
+        try:
+            watched = watch.update(root, now_ms)
+        except Exception as e:
+            errors.append(f"the watch failed ({type(e).__name__}: {e})")
         for name in untested(root):
             try:
                 results.append(test_rule(root, name, now_ms))
@@ -116,7 +130,7 @@ def main(root, now_ms=None, download=fetch.download) -> int:
         errors.append(f"{type(e).__name__}: {e}")
     for e in errors:
         F.log(root / "reports" / "bot.log", "ERROR night shift: " + e, now_ms)
-    print(brief(root, now_ms, notes, ideas, results, errors))
+    print(brief(root, now_ms, notes, ideas, results, errors, watched))
     return 1 if errors else 0
 
 

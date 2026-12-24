@@ -134,6 +134,9 @@ Breakout, month_trend and surge looked excellent on the old prices and did nothi
 ones. That is what the unseen part is for. There is no third batch on these same prices: they have
 been looked at too often for a pass to mean much. No rule here is tuned again.
 
+Since Dec 25 2026 the bot watches breakout, month_trend and surge on new prices without trading.
+The terms were fixed first, in `reports/watch-plan.md`.
+
 Binance refuses its newest funding figures to GitHub's machines, so a rule that needs funding
 could be tested but not traded live.
 

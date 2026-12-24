@@ -1,0 +1,85 @@
+{
+ "start_t": 1798156800000,
+ "start": "2026-12-25 00:00",
+ "final_t": 1892851200000,
+ "final": "2029-12-25 00:00",
+ "look_every_trades": 100,
+ "account": {
+  "markets": [
+   "BTC",
+   "ETH"
+  ],
+  "timeframe": "4h",
+  "paper_money": 1000.0,
+  "risk_per_trade": 0.005,
+  "max_open_trades": 3,
+  "daily_loss_stop": 0.02,
+  "freeze_multiple": 1.5,
+  "min_t": 3.0,
+  "min_trades": 100,
+  "min_dsr": 0.95,
+  "slippage": 0.001,
+  "fee": 0.001,
+  "unseen_share": 0.3,
+  "mode": "paper"
+ },
+ "rules": {
+  "breakout": {
+   "settings": {
+    "high_of": 20,
+    "busy": 1.5,
+    "stop_atr": 2.0
+   },
+   "rule_hash": "971a5da8f9f80bd3",
+   "line": "Buy when the price closes above its recent high on busy trading; leave below its recent low."
+  },
+  "month_trend": {
+   "settings": {
+    "candles_back": 42,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "b255df61c0fcc244",
+   "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that."
+  },
+  "surge": {
+   "settings": {
+    "times_usual": 2.0,
+    "stop_atr": 2.0
+   },
+   "rule_hash": "10f1e171550bfb4e",
+   "line": "Buy a strong rise on far more trading than usual; leave when it falls under its 50-candle average."
+  }
+ },
+ "tries_counted": 28,
+ "tried_daily_sharpes": [
+  -0.06266,
+  -0.051963,
+  -0.078709,
+  -0.063161,
+  0.080603,
+  0.082832,
+  0.072449,
+  0.072131,
+  0.045703,
+  0.055305,
+  0.038588,
+  0.046856,
+  0.013521,
+  0.026817,
+  0.004179,
+  -0.000606,
+  0.025512,
+  0.027491,
+  0.023696,
+  -0.031662,
+  -0.050893,
+  -0.041058,
+  0.072821,
+  0.078391,
+  -0.067577,
+  -0.044977,
+  0.086699,
+  0.068548
+ ],
+ "code_hash": "74d18cad03018d0a"
+}

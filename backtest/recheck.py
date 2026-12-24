@@ -13,9 +13,12 @@ from risk.wall import Wall
 SAMPLES = 60
 
 
-def recheck(series, rule, p, settings, start_t, end_t, trades) -> list[str]:
+def recheck(series, rule, p, settings, start_t, end_t, trades=None) -> list[str]:
+    """Pass the trades of a finished test, or None to check a fresh run of the same dates."""
     problems = []
     again, _ = simulate(series, [(rule, p)], settings, Wall(settings), start_t, end_t)
+    if trades is None:
+        trades = again
     if again != trades:
         problems.append("a second run gave different trades")
 

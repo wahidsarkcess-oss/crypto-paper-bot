@@ -6,6 +6,7 @@ login and no keys.
 
 - `PLAN.md`: how it works, what it cannot do, and why most rules are expected to fail
 - `HOW-TO.md`: how to read the reports and use the buttons
+- `reports/watch.md`: three rules being watched on new prices, with no trades
 - `reports/`: every idea, test and paper trade, good or bad
 
 Nothing here is financial advice, and a paper result is not a promise of profit.

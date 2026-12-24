@@ -6,6 +6,7 @@ These buttons work once the project is on GitHub.
 ## Look at it
 
 - `reports/brief.md`: the one-minute brief, new every night
+- `reports/watch.md`: how the three watched rules are doing on new prices, with no trades
 - `reports/trades.csv`: every paper buy and sell
 - `reports/risk.log`: every order the Risk Wall allowed or blocked, and why
 - `reports/trials.csv`: every rule and setting ever tried
@@ -21,6 +22,13 @@ On GitHub open **Actions**, then **Owner buttons**, then **Run workflow**, and p
 - **allow-rule**: lets a rule that passed every test trade on paper. Type its name
 
 **Paper bot** and **Night shift** have the same **Run workflow** button if you don't want to wait.
+
+## Check it is still running
+
+Open `reports/watch.md` and read **Last updated**. If it is more than 2 days old, open **Actions**,
+then **Night shift**, and press **Run workflow**. GitHub can switch off timers in a public
+project after 60 days with no activity. If it shows **Enable workflow**, press that first.
+Do the same for **Paper bot**. The prices from the days it missed are fetched on the next run.
 
 ## Change a limit
 
