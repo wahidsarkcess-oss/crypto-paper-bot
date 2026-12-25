@@ -1,3 +1,4 @@
 date,market,timeframe,setup,reason,data_file,status
 2026-12-24 21:57,BTC,4h,funding flip,no funding figure from the last day,BTC candle of 2026-12-24 16:00,NO PROOF
 2026-12-24 21:57,ETH,4h,funding flip,no funding figure from the last day,ETH candle of 2026-12-24 16:00,NO PROOF
+2026-12-25 06:38,BTC,4h,mispricing,price is +2.3 spreads from its 50-candle average,BTC candle of 2026-12-25 00:00,NEW

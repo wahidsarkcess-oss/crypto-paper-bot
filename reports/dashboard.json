@@ -27,24 +27,42 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": null,
-  "candles": null,
+  "updated": "2026-12-25 06:38",
+  "candles": 1,
   "problems": [],
   "rules": [
    {
     "name": "breakout",
     "line": "Buy when the price closes above its recent high on busy trading; leave below its recent low.",
-    "seen": null
+    "seen": {
+     "closed": 0,
+     "open": 0,
+     "return_pct": 0.0,
+     "t_stat": 0.0,
+     "looks": []
+    }
    },
    {
     "name": "month_trend",
     "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that.",
-    "seen": null
+    "seen": {
+     "closed": 0,
+     "open": 0,
+     "return_pct": 0.0,
+     "t_stat": 0.0,
+     "looks": []
+    }
    },
    {
     "name": "surge",
     "line": "Buy a strong rise on far more trading than usual; leave when it falls under its 50-candle average.",
-    "seen": null
+    "seen": {
+     "closed": 0,
+     "open": 0,
+     "return_pct": 0.0,
+     "t_stat": 0.0,
+     "looks": []
+    }
    }
   ],
   "trades": []
@@ -190,7 +208,7 @@
    "error": null
   },
   "night": {
-   "last": "2026-12-24 22:15",
+   "last": "2026-12-25 06:38",
    "error": null
   }
  }

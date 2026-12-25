@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-25 06:38",
+ "candles": 1,
+ "problems": [],
+ "rules": {
+  "breakout": {
+   "closed": 0,
+   "open": 0,
+   "return_pct": 0.0,
+   "t_stat": 0.0,
+   "looks": []
+  },
+  "month_trend": {
+   "closed": 0,
+   "open": 0,
+   "return_pct": 0.0,
+   "t_stat": 0.0,
+   "looks": []
+  },
+  "surge": {
+   "closed": 0,
+   "open": 0,
+   "return_pct": 0.0,
+   "t_stat": 0.0,
+   "looks": []
+  }
+ }
+}

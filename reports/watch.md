@@ -1,13 +1,13 @@
 # Watching three rules on new prices
 
-**Last updated: 2026-12-24 22:15 UTC**
+**Last updated: 2026-12-25 06:38 UTC**
 
 This page is rewritten every night. If the date above is more than 2 days old, the watch has
 stopped: open **Actions**, then **Night shift**, and press **Run workflow**. If GitHub shows
 **Enable workflow**, press that first. No prices are lost.
 
 No trades are placed. Each rule is followed as if it had its own $1,000 from 2026-12-25 00:00 UTC.
-4-hour candles so far: 0.
+4-hour candles so far: 1.
 
 ## breakout
 
