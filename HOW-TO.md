@@ -3,6 +3,14 @@
 It trades paper money only. No real money, no exchange account, no key.
 These buttons work once the project is on GitHub.
 
+## The dashboard
+
+The page in `docs/` shows the account, the trades, the watched rules, the tests and whether the bot
+is still running. Open it in Safari, tap **Share**, then **Add to Home Screen**. It reads
+`reports/dashboard.json`, which the bot rewrites on every run. It has no buttons that change anything.
+
+GitHub hosts it for free: **Settings**, **Pages**, **Deploy from a branch**, `main`, `/docs`.
+
 ## Look at it
 
 - `reports/brief.md`: the one-minute brief, new every night

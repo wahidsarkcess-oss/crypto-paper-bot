@@ -12,7 +12,7 @@ from statistics import fmean
 
 from backtest import files as F
 from backtest.backtest import test_rule, untested
-from bot import watch
+from bot import page, watch
 from data import fetch, scan, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -119,6 +119,8 @@ def main(root, now_ms=None, download=fetch.download) -> int:
         ideas = scan.scan(root, {c: store.load(root, c, unseen=True) for c in s.markets}, now_ms)
         try:
             watched = watch.update(root, now_ms)
+            if watched:
+                page.save_watch(root, watched, now_ms)
         except Exception as e:
             errors.append(f"the watch failed ({type(e).__name__}: {e})")
         for name in untested(root):
@@ -130,7 +132,9 @@ def main(root, now_ms=None, download=fetch.download) -> int:
         errors.append(f"{type(e).__name__}: {e}")
     for e in errors:
         F.log(root / "reports" / "bot.log", "ERROR night shift: " + e, now_ms)
-    print(brief(root, now_ms, notes, ideas, results, errors, watched))
+    text = brief(root, now_ms, notes, ideas, results, errors, watched)
+    page.refresh(root, now_ms)
+    print(text)
     return 1 if errors else 0
 
 

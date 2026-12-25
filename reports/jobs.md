@@ -12,4 +12,5 @@
 | Test the first four rules on real prices | Backtest | done, none passed |
 | Write and test a second batch of four rules | Lead | done, none passed |
 | Watch breakout, month_trend and surge on new prices, no trades | Night shift | running, first figures due Dec 26 2026 |
+| Phone dashboard in `docs/` | Lead | built, web address waits for you to switch on Pages |
 | Allow a rule to trade on paper | You | later, only if one passes |

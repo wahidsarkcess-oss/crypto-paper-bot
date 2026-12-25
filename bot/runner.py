@@ -14,6 +14,7 @@ from backtest import files as F
 from backtest import rules as R
 from backtest.desk import Desk
 from backtest.view import STEP, WARMUP, Series
+from bot import page
 from data import fetch, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -145,8 +146,10 @@ def main(root) -> int:
         out = run(root)
     except Exception as e:
         F.log(Path(root) / "reports" / "bot.log", f"ERROR {type(e).__name__}: {e}", int(time.time() * 1000))
+        page.refresh(root)
         print(f"Stopped: {e}")
         return 1
+    page.refresh(root)
     print("\n".join(out["notes"] + [f"Paper account: ${out['equity']:.2f}"]))
     return 0
 

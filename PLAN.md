@@ -14,6 +14,7 @@ on made-up prices. Results on real prices are in `reports/trials.csv` once they 
 | `strategies/` | One small file per trading rule |
 | `backtest/` | Plain code that tests rules on past prices |
 | `bot/` | Plain code that paper-trades the rules that passed |
+| `docs/` | The phone dashboard, a page that only reads |
 | `reports/` | Every idea, try, trade, blocked order and brief |
 
 ## What gets built
