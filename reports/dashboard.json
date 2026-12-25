@@ -1,5 +1,5 @@
 {
- "made": "2026-12-25 06:38",
+ "made": "2026-12-25 08:27",
  "account": {
   "start": 1000.0,
   "equity": 1000.0,
@@ -27,8 +27,8 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": "2026-12-25 06:38",
-  "candles": 1,
+  "updated": "2026-12-25 08:27",
+  "candles": 2,
   "problems": [],
   "rules": [
    {
@@ -47,8 +47,8 @@
     "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that.",
     "seen": {
      "closed": 0,
-     "open": 0,
-     "return_pct": 0.0,
+     "open": 2,
+     "return_pct": 0.06946819300608365,
      "t_stat": 0.0,
      "looks": []
     }
@@ -208,7 +208,7 @@
    "error": null
   },
   "night": {
-   "last": "2026-12-25 06:38",
+   "last": "2026-12-25 08:27",
    "error": null
   }
  }

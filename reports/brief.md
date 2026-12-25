@@ -1,4 +1,4 @@
-# Brief, 2026-12-25 06:38
+# Brief, 2026-12-25 08:27
 
 Paper money only. Paper results are not a promise of profit.
 
@@ -19,16 +19,12 @@ Nothing.
 ## Watching, no trades
 
 - breakout: 0 finished trades, +0.00%, too early
-- month_trend: 0 finished trades, +0.00%, too early
+- month_trend: 0 finished trades, +0.07%, too early
 - surge: 0 finished trades, +0.00%, too early
-
-## New ideas
-
-- BTC mispricing: price is +2.3 spreads from its 50-candle average
 
 ## Data
 
-- BTC: 20486 candles, 16 missing
+- BTC: 20487 candles, 16 missing
 - BTC: no funding for this month (fapi.binance.com did not answer (HTTP 451))
-- ETH: 20486 candles, 16 missing
+- ETH: 20487 candles, 16 missing
 - ETH: no funding for this month (fapi.binance.com did not answer (HTTP 451))
