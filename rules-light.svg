@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 774" width="100%"><style>/* Paper money, so the account card is drawn like a banknote. Everything else stays quiet. */
+:root {
+  color-scheme: light;
+  --page: #f3f5f9; --card: #ffffff; --line: #dfe4ec; --text: #131a26; --soft: #566074;
+  --accent: #1f63bd; --track: #d9e5f6; --bar: rgba(255, 255, 255, .94);
+  --up: #006c10; --down: #b82627; --warn-text: #7a4b00; --warn-bg: #fff2d6; --bad-bg: #fde7e6;
+  --ok-dot: #0aac23; --warn-dot: #fbb315; --bad-dot: #dc3c3d;
+  --note: #0f2747; --note-text: #ffffff; --note-soft: #c3d3ea; --note-line: rgba(255, 255, 255, 0);
+}
+.dark {
+  color-scheme: dark;
+  --page: #0c111b; --card: #161d2a; --line: #283142; --text: #eef2f8; --soft: #a0abbe;
+  --accent: #6aabf1; --track: #22395a; --bar: rgba(16, 22, 33, .95);
+  --up: #4fce63; --down: #ff8a85; --warn-text: #ffcf70; --warn-bg: #35290f; --bad-bg: #3b1c1e;
+  --note: #14325a; --note-line: rgba(255, 255, 255, .1);
+}
+
+* { box-sizing: border-box; }
+.phone {
+  margin: 0; background: var(--page); color: var(--text);
+  font: 400 1rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.top, main { max-width: 40rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: calc(env(safe-area-inset-top) + 10px); }
+main { padding-top: 4px; padding-bottom: calc(env(safe-area-inset-bottom) + 92px); outline: none; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; }
+h2 { margin: 28px 0 10px; font-size: 1.1875rem; line-height: 1.25; font-weight: 650; letter-spacing: -.005em; }
+h3 { margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 650; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+.soft { color: var(--soft); }
+.small { font-size: .875rem; line-height: 1.4; }
+.up { color: var(--up); } .down { color: var(--down); }
+.loading { color: var(--soft); padding: 40px 0; text-align: center; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+main:focus-visible { outline: none; }
+
+#refresh { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--accent); padding: 11px; cursor: pointer; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#refresh svg { width: 22px; height: 22px; display: block; }
+#refresh.busy svg { animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Is it running? */
+.state { display: flex; gap: 9px; align-items: baseline; margin: 2px 0 14px; font-size: .9375rem; line-height: 1.4; color: var(--soft); }
+.state b { color: var(--text); font-weight: 600; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok-dot); }
+.dot.warn { background: var(--warn-dot); border-radius: 2px; }
+.dot.bad { background: var(--bad-dot); border-radius: 2px; transform: rotate(45deg); }
+.alert { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--text); font-size: .9375rem; }
+.alert.bad { background: var(--bad-bg); }
+.alert b { display: block; font-weight: 650; }
+.alert p { margin: 2px 0 0; }
+
+/* The banknote */
+.note { position: relative; overflow: hidden; border-radius: 18px; padding: 18px 18px 16px; background: var(--note); color: var(--note-text); box-shadow: inset 0 0 0 1px var(--note-line); }
+.note img { position: absolute; right: -92px; top: 50%; width: 300px; height: 300px; margin-top: -150px; opacity: .5; pointer-events: none; }
+.note &gt; :not(img) { position: relative; }
+.note .label { margin: 0; font-size: .9375rem; color: var(--note-soft); }
+.note .money { margin: 4px 0 2px; font-size: clamp(2.75rem, 52.6px, 3.375rem); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; }
+.note .change { margin: 0; font-size: 1rem; }
+.note .foot { margin: 20px 0 0; font-size: .875rem; color: var(--note-soft); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.card + .card { margin-top: 12px; }
+.card &gt; :last-child { margin-bottom: 0; }
+.closing + .card, .card + .small { margin-top: 14px; }
+.list { padding: 0 16px; }
+.list &gt; * { padding: 13px 0; border-top: 1px solid var(--line); }
+.list &gt; :first-child { border-top: 0; }
+.between + p { margin-top: 4px; }
+.empty { margin-bottom: 12px; }
+.empty h3 { margin-bottom: 4px; }
+.empty p { color: var(--soft); }
+
+/* Account line */
+.chart { margin-top: 12px; padding: 12px 16px 10px; }
+.chart figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; color: var(--soft); }
+.chart figcaption b { color: var(--text); font-weight: 600; }
+figure { margin: 0; }
+.chart svg { display: block; width: 100%; height: 116px; margin-top: 6px; touch-action: pan-y; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .path { stroke: var(--accent); stroke-width: 2; }
+.chart .end { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.chart .cross { stroke: var(--soft); stroke-width: 1; }
+.chart text { fill: var(--soft); stroke: none; font-size: 12px; }
+.chart .dates { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--soft); }
+
+/* Watched rules */
+.rowlink { display: block; color: inherit; text-decoration: none; }
+.between { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter { height: 8px; margin: 9px 0 1px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.tag { flex: none; padding: 3px 9px; border-radius: 7px; font-size: .8125rem; line-height: 1.35; font-weight: 600; background: var(--track); color: var(--text); white-space: nowrap; }
+.tag.bad { background: var(--bad-bg); } .tag.warn { background: var(--warn-bg); }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 14px; margin: 14px 0 0; }
+.facts div { min-width: 0; }
+.facts dt { font-size: .8125rem; line-height: 1.35; color: var(--soft); }
+.facts dd { margin: 1px 0 0; font-size: 1.0625rem; font-weight: 600; }
+.looks { margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: .875rem; }
+.looks li + li { margin-top: 4px; }
+
+details summary { cursor: pointer; list-style: none; min-height: 44px; }
+summary::-webkit-details-marker { display: none; }
+details.more summary { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+details.more { padding-top: 4px; padding-bottom: 4px; }
+.chev { flex: none; width: 18px; height: 18px; color: var(--soft); transition: transform .15s; }
+details[open] &gt; summary .chev { transform: rotate(90deg); }
+details.more dl { margin: 0 0 12px; } details.more dt { font-weight: 600; margin-top: 8px; } details.more dd { margin: 0; color: var(--soft); }
+
+/* Tests table */
+.tests { padding: 0 16px; }
+.tests .grid4 { display: grid; grid-template-columns: minmax(0, 1fr) 4.9rem 5.2rem 18px; gap: 8px; align-items: center; }
+.tests .head { padding: 10px 0 8px; font-size: .8125rem; line-height: 1.3; color: var(--soft); align-items: end; }
+.tests .grid4 &gt; :nth-child(2), .tests .grid4 &gt; :nth-child(3) { text-align: right; }
+.tests details { border-top: 1px solid var(--line); }
+.tests summary .name { font-weight: 600; }
+.tests .none { color: var(--soft); font-size: .875rem; }
+.tests .why { padding: 0 0 14px; font-size: .9375rem; }
+.tests .why p { margin: 0 0 6px; }
+
+.runs .between { align-items: flex-start; }
+.runs .num { text-align: right; }
+.closing { margin: 24px 0 0; font-size: .875rem; color: var(--soft); }
+
+/* Bottom bar */
+.tabs { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; background: var(--bar); border-top: 1px solid var(--line); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.tabs a { flex: 1; max-width: 9rem; min-height: 54px; padding: 7px 0 6px; text-align: center; font-size: .75rem; line-height: 1.3; font-weight: 500; color: var(--soft); text-decoration: none; }
+.tabs svg { display: block; width: 24px; height: 24px; margin: 0 auto 2px; }
+.tabs a[aria-current] { color: var(--accent); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.phone{position:relative;overflow:hidden}.noteart{position:absolute!important;right:-92px;top:50%;width:300px;height:300px;margin-top:-150px;opacity:.5}</style><foreignObject x="0" y="0" width="390" height="774"><div xmlns="http://www.w3.org/1999/xhtml" class="phone " style="height:774px"><header xmlns="http://www.w3.org/1999/xhtml" class="top">
+  <h1 id="title">Watched rules</h1>
+  <button id="refresh" type="button" aria-label="Load the latest records" class="">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.7 4.3M20 4.5V11h-6.5"/></svg>
+  </button>
+</header><main xmlns="http://www.w3.org/1999/xhtml" id="main" tabindex="-1"><p class="soft">The bot follows 3 rules on new prices from 25 Dec 2026, each with its own pretend $1,000. It places no trades for them.</p><p class="soft small">Updated today at 06:38, from 1 price candle of 4 hours each.</p><section class="card"><div class="between"><h3>Breakout</h3><span class="tag">Too early</span></div><p class="soft small">Buy when the price closes above its recent high on busy trading; leave below its recent low.</p><div class="meter" role="img" aria-label="0 of 100 finished trades"><i style="width: 0%;"></i></div><div class="soft small">0 of 100 trades to the first decision</div><dl class="facts"><div><dt>Open now</dt><dd class="num">0</dd></div><div><dt>Result so far</dt><dd class="num">0.00%</dd></div><div><dt>Proof score</dt><dd class="num">0.00</dd></div></dl></section><section class="card"><div class="between"><h3>Month trend</h3><span class="tag">Too early</span></div><p class="soft small">Buy when the price is above where it was weeks ago; leave when it drops back below that.</p><div class="meter" role="img" aria-label="0 of 100 finished trades"><i style="width: 0%;"></i></div><div class="soft small">0 of 100 trades to the first decision</div><dl class="facts"><div><dt>Open now</dt><dd class="num">0</dd></div><div><dt>Result so far</dt><dd class="num">0.00%</dd></div><div><dt>Proof score</dt><dd class="num">0.00</dd></div></dl></section><section class="card"><div class="between"><h3>Surge</h3><span class="tag">Too early</span></div><p class="soft small">Buy a strong rise on far more trading than usual; leave when it falls under its 50-candle average.</p><div class="meter" role="img" aria-label="0 of 100 finished trades"><i style="width: 0%;"></i></div><div class="soft small">0 of 100 trades to the first decision</div><dl class="facts"><div><dt>Open now</dt><dd class="num">0</dd></div><div><dt>Result so far</dt><dd class="num">0.00%</dd></div><div><dt>Proof score</dt><dd class="num">0.00</dd></div></dl></section><p class="closing">Figures between decisions are for interest only and decide nothing.</p><details class="card more"><summary>How a rule is judged<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></summary><dl><dt>When</dt><dd>After every 100 finished trades, and one last time on 25 Dec 2029.</dd><dt>Passed</dt><dd>It made money after costs, its proof score is above 3, and it clears the checks for luck and mistakes.</dd><dt>Failed</dt><dd>It lost money, its proof score is zero or below, or it has not passed by the last day.</dd><dt>Still watching</dt><dd>Anything in between.</dd><dt>Proof score</dt><dd>Statisticians call it a t-stat. The higher it is, the less likely the result is luck.</dd><dt>After a pass</dt><dd>Nothing starts by itself. A rule still needs another check and your own yes.</dd></dl></details></main><nav xmlns="http://www.w3.org/1999/xhtml" class="tabs" aria-label="Sections">
+  <a href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg>Home</a>
+  <a href="#trades"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg>Trades</a>
+  <a href="#rules" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Rules</a>
+  <a href="#tests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v6L4.7 18a1.7 1.7 0 0 0 1.5 2.5h11.600a1.7 1.7 0 0 0 1.5-2.5L14 9.5v-6M7.5 15h9"/></svg>Tests</a>
+</nav></div></foreignObject></svg>
