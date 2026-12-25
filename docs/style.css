@@ -89,7 +89,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .chart figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; color: var(--soft); }
 .chart figcaption b { color: var(--text); font-weight: 600; }
 figure { margin: 0; }
-.chart svg { display: block; width: 100%; height: 116px; margin-top: 6px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; height: auto; margin-top: 6px; touch-action: pan-y; }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
 .chart .path { stroke: var(--accent); stroke-width: 2; }
 .chart .end { fill: var(--accent); stroke: var(--card); stroke-width: 2; }

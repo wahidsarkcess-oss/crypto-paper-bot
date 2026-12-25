@@ -9,7 +9,7 @@ The page in `docs/` shows the account, the trades, the watched rules, the tests 
 is still running. Open it in Safari, tap **Share**, then **Add to Home Screen**. It reads
 `reports/dashboard.json`, which the bot rewrites on every run. It has no buttons that change anything.
 
-GitHub hosts it for free: **Settings**, **Pages**, **Deploy from a branch**, `main`, `/docs`.
+GitHub hosts it for free. The setting is under **Settings**, **Pages**: `main`, `/docs`.
 
 ## Look at it
 
