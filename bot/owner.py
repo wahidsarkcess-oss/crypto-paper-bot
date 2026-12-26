@@ -1,12 +1,13 @@
 """The owner's buttons, run from GitHub's Actions page on a phone.
 
-    python3 -m bot.owner stop | resume | approve-limits | allow-rule NAME
+    python3 -m bot.owner stop | resume | approve-limits | allow-rule NAME | start-paper-trial
 """
 import sys
 import time
 from pathlib import Path
 
 from backtest import files as F
+from bot import trial
 from risk.approve import approve
 
 
@@ -26,6 +27,10 @@ def act(root, what, rule="") -> str:
             raise SystemExit(f"'{rule}' has not passed the tests, so it cannot be allowed")
         approve(root, rule)
         return f"{rule} may trade on paper"
+    if what == "start-paper-trial":
+        names = ", ".join(trial.start(root, now)["rules"])
+        return (f"Paper trial on and limits approved: {names} may trade on paper although they failed their tests"
+                + (". The STOP switch is still on, so press resume too" if flag.exists() else ""))
     raise SystemExit("unknown button")
 
 

@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from backtest import files as F
+from bot import trial
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
 
@@ -69,6 +70,12 @@ def account(root, s, log):
     return out, state["updated"]
 
 
+def on_trial(root):
+    """The owner's paper trial of rules that failed their tests, or None. Lists the rules it can use now."""
+    t = trial.read(root)
+    return {"started": t["started"], "rules": [r.NAME for r, _, _ in trial.rules(root)[0]]} if t else None
+
+
 def watching(root):
     reports = root / "reports"
     plan, seen = _json(reports / "watch-plan.json"), _json(reports / WATCH)
@@ -112,7 +119,7 @@ def collect(root, now_ms) -> dict:
     head = (reports / "brief.md").read_text().splitlines()[0] if (reports / "brief.md").exists() else ""
     night = head.removeprefix("# Brief, ") or None
     desk, bot = account(root, s, log)
-    return {"made": F.when(now_ms), "account": desk, "watch": watching(root), "tests": tests(root),
+    return {"made": F.when(now_ms), "account": desk, "trial": on_trial(root), "watch": watching(root), "tests": tests(root),
             "limits": {"risk_per_trade": s.risk_per_trade, "max_open_trades": s.max_open_trades,
                        "daily_loss_stop": s.daily_loss_stop, "markets": list(s.markets)},
             "runs": {"bot": {"last": bot, "error": last_error(log, False, bot)},

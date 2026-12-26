@@ -138,6 +138,10 @@ been looked at too often for a pass to mean much. No rule here is tuned again.
 Since Dec 25 2026 the bot watches breakout, month_trend and surge on new prices without trading.
 The terms were fixed first, in `reports/watch-plan.md`.
 
+The owner asked on Dec 26 2026 for the bot to place paper trades with those three rules although they
+failed. That is the paper trial in `HOW-TO.md`. It starts only with the owner's button, uses the
+same limits, and changes no test result and nothing in the watch.
+
 Binance refuses its newest funding figures to GitHub's machines, so a rule that needs funding
 could be tested but not traded live.
 

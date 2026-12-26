@@ -14,7 +14,7 @@ from backtest import files as F
 from backtest import rules as R
 from backtest.desk import Desk
 from backtest.view import STEP, WARMUP, Series
-from bot import page
+from bot import page, trial
 from data import fetch, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -55,6 +55,10 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
 
     s = load_settings(root)
     ready, notes = active_rules(root)
+    passed = {r.NAME for r, _, _ in ready}
+    on_trial, more = trial.rules(root)         # rules that failed, let in by the owner's trial button
+    on_trial = [x for x in on_trial if x[0].NAME not in passed]
+    ready, notes = ready + on_trial, notes + more
     flag = root / "STOP.flag"
     fills, decisions = [], []
     desk = Desk(s, Wall(s), on_fill=lambda **k: fills.append(k), on_block=lambda **k: decisions.append(k))
@@ -136,7 +140,8 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
         F.log(reports / "risk.log", f"{'ALLOWED' if d['ok'] else 'BLOCKED'} {d['rule']} {d['coin']}: {d['reason']}", now_ms)
     for n in notes:
         log(n)
-    log(f"checked {len(missed)} new candle(s), {len(ready)} rule(s) in use, {len(fills)} fill(s), "
+    log(f"checked {len(missed)} new candle(s), {len(ready)} rule(s) in use, "
+        + (f"{len(on_trial)} of them on trial, " if on_trial else "") + f"{len(fills)} fill(s), "
         f"account ${desk.equity():.2f}")
     return {"fills": fills, "decisions": decisions, "notes": notes, "equity": desk.equity(), "desk": desk}
 

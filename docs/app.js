@@ -87,6 +87,22 @@ function status(now) {
   return out;
 }
 
+// ---------------------------------------------------------------- the paper trial
+// Rules that failed their tests, let onto the paper account by the owner.
+const listed = (names) => names.map(title).join(", ").replace(/, ([^,]*)$/, " and $1");
+const failed = (name) => !data.tests.some((t) => t.name === name && t.passed);
+const onTrial = (name) => Boolean(data.trial) && failed(name);
+function trialCard() {
+  const t = data.trial, a = data.account;
+  if (!t) return null;
+  const ready = t.rules.length > 0, on = ready && a.limits_approved && !a.stopped;
+  const why = a.stopped ? "The stop switch is on, so nothing new opens." : !ready ? "None of its rules can be used right now, so nothing new opens."
+    : "The risk folder changed since you approved it, so nothing new opens.";
+  return el("section.card.trial", null,
+    el("div.between", null, el("h3", null, "Paper trial"), el("span.tag.warn", null, "Failed their tests")),
+    el("p.soft.small", null, on ? `${listed(t.rules)} ${t.rules.length === 1 ? "has" : "have"} been allowed to trade this account since ${date(time(t.started), true)}, even though ${t.rules.length === 1 ? "it" : "they"} failed the tests. Expect losses. A gain here proves nothing.` : why));
+}
+
 // ---------------------------------------------------------------- home
 function note() {
   const a = data.account, change = a.equity - a.start, flat = !tone(change);
@@ -144,7 +160,9 @@ function whyQuiet() {
   const a = data.account, tests = data.tests, passed = tests.filter((t) => t.passed);
   if (a.open.length || a.closed_count) return null;
   let head = "No trades yet", text;
-  if (!tests.length) text = "No rule has been tested yet, and an untested rule may not trade.";
+  if (data.trial) text = a.stopped || !a.limits_approved || !data.trial.rules.length ? "The paper trial is held back for now, so nothing opens."
+    : "The bot checks about every 4 hours and buys when one of the trial's rules gives a signal. That can take a while.";
+  else if (!tests.length) text = "No rule has been tested yet, and an untested rule may not trade.";
   else if (!passed.length) text = `None of the ${plural(tests.length, "rule")} passed the tests, so the bot has nothing it may trade. That is the safety check doing its job.`;
   else if (!a.rules_in_use.length) text = `${plural(passed.length, "rule")} passed the number tests, but none has been allowed to trade on paper.`;
   else if (!a.limits_approved) text = "A rule is allowed, but the risk limits are not approved, so nothing opens.";
@@ -175,7 +193,7 @@ function home(now) {
     el("div.num", null, el("div", null, h.last ? moment(h.last, now).replace(/^t/, "T").replace(/^y/, "Y") : "Not yet"), h.last ? el("div.soft.small", null, ago(now - h.last)) : null));
   const quiet = whyQuiet(), line = chart(now);
   const openNow = data.account.open;
-  return [...status(now), note(), line,
+  return [...status(now), note(), line, trialCard(),
     quiet ? el("div", null, el("h2", null, "Trades"), quiet) : el("div", null, el("h2", null, "Trades"),
       el("a.card.rowlink", { href: "#trades" }, el("div.between", null, el("span", null, `${plural(openNow.length, "open trade")}, ${data.account.closed_count.toLocaleString("en-US")} finished`), chevron()))),
     w ? el("div", null, el("h2", null, "Progress of the watched rules"),
@@ -192,23 +210,24 @@ function home(now) {
 // ---------------------------------------------------------------- trades
 function tradeRow(name, c, amount, lines) {
   return el("div", null, el("div.between", null, el("h3", null, `${coin(c)}, ${title(name)}`),
-    el("b.num" + (tone(amount) ? "." + tone(amount) : ""), null, gain(amount))), lines.map((t) => el("div.soft.small", null, t)));
+    el("b.num" + (tone(amount) ? "." + tone(amount) : ""), null, gain(amount))), lines.filter(Boolean).map((t) => el("div.soft.small", null, t)));
 }
 function trades(now) {
   const a = data.account, w = data.watch;
   const empty = (head, text) => el("div.card.empty", null, el("h3", null, head), el("p", null, text));
   const span = (from, to) => `${date(time(from))} to ${date(time(to))}`;
   return [el("p.soft", null, "Every trade here uses paper money. Results are after fees."),
+    trialCard(),
     el("h2", null, "Open now"),
     a.open.length ? el("div.card.list", null, a.open.map((t) => tradeRow(t.rule, t.coin, t.pnl, [
-      `Bought at ${money(t.entry)}, ${moment(time(t.opened), now)}`, `Last seen at ${money(t.price)}. Sells if it falls to ${money(t.stop)}`])))
+      `Bought at ${money(t.entry)}, ${moment(time(t.opened), now)}`, `Last seen at ${money(t.price)}. Sells if it falls to ${money(t.stop)}`, onTrial(t.rule) && "Paper trial: this rule failed its tests"])))
       : empty("Nothing is open", `The bot can hold up to ${data.limits.max_open_trades} trades at once and risks at most ${percent(100 * data.limits.risk_per_trade).replace("+", "")} of the account on each.`),
     el("h2", null, "Finished"),
     a.closed.length ? el("div.card.list", null, a.closed.map((t) => tradeRow(t.rule, t.coin, t.pnl, [
-      `${money(t.entry)} to ${money(t.exit)}, ${span(t.opened, t.sold)}`, `Sold because: ${t.reason}`])))
+      `${money(t.entry)} to ${money(t.exit)}, ${span(t.opened, t.sold)}`, `Sold because: ${t.reason}`, onTrial(t.rule) && "Paper trial: this rule failed its tests"])))
       : empty("No finished trades", "Each one will be listed here with what it made or lost."),
     a.closed_count > a.closed.length ? el("p.soft.small", null, `Showing the newest ${a.closed.length} of ${a.closed_count}. The rest are on GitHub.`) : null,
-    w ? el("p.closing", null, "The watched rules place no trades. What they would have done is under ", el("a", { href: "#rules" }, "Rules"), ".") : null];
+    w ? el("p.closing", null, data.trial ? "The watch keeps its own separate score, under " : "The watched rules place no trades. What they would have done is under ", el("a", { href: "#rules" }, "Rules"), ".") : null];
 }
 
 // ---------------------------------------------------------------- watched rules
@@ -230,7 +249,7 @@ function rules(now) {
   if (!w) return [el("div.card.empty", null, el("h3", null, "No rules are being watched"), el("p", null, "Nothing to show here yet."))];
   const start = time(w.start), step = w.look_every;
   const fresh = !w.candles;
-  return [el("p.soft", null, `The bot follows ${plural(w.rules.length, "rule")} on new prices from ${date(start, true)}, each with its own pretend ${money(w.money).replace(".00", "")}. It places no trades for them.`),
+  return [el("p.soft", null, `The bot follows ${plural(w.rules.length, "rule")} on new prices from ${date(start, true)}, each with its own pretend ${money(w.money).replace(".00", "")}. ${data.trial ? "This score is separate from the paper trial, where they share one account, so the figures will differ." : "It places no trades for them."}`),
     fresh ? el("div.card.empty", null, el("h3", null, "No figures yet"), el("p", null, "The watch has only just begun. Figures appear after the nightly update has new prices to work with."))
       : el("p.soft.small", null, `Updated ${moment(time(w.updated), now)}, from ${plural(w.candles, "price candle")} of 4 hours each.`),
     ...w.rules.map(ruleCard),
@@ -256,6 +275,7 @@ function tests() {
   const order = [...list].sort((a, b) => b.passed - a.passed || (b.unseen ? b.unseen.return_pct : -1e9) - (a.unseen ? a.unseen.return_pct : -1e9) || b.older.return_pct - a.older.return_pct);
   return [el("p", null, el("b", null, `${passed} of ${list.length} rules passed.`), " Each was tuned on older prices. If it made money there, it got one try on newer prices it had never seen."),
     el("p.soft", null, "The unseen column is the one that counts. A big number on older prices often means the rule was fitted to the past."),
+    data.trial ? el("p.soft", null, "The paper trial doesn't change any result here. Its rules still count as failed.") : null,
     el("div.card.tests", null,
       el("div.grid4.head", null, el("span", null, "Rule"), el("span", null, "Older prices"), el("span", null, "Unseen prices"), el("span")),
       order.map((t) => el("details", null,

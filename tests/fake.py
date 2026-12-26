@@ -54,7 +54,7 @@ def project(n=0, seed=1, trend=0.0, switch=0.02):
     """A throwaway copy of the project, with made-up prices saved in it if n > 0."""
     root = Path(tempfile.mkdtemp(prefix="bot-test-"))
     for d in ("risk", "strategies"):
-        shutil.copytree(ROOT / d, root / d, ignore=shutil.ignore_patterns("__pycache__", "APPROVED"))
+        shutil.copytree(ROOT / d, root / d, ignore=shutil.ignore_patterns("__pycache__", "APPROVED", "paper_trial.json"))
     (root / "reports").mkdir()
     approve(root)
     if n:

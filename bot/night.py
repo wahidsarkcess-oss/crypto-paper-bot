@@ -12,7 +12,7 @@ from statistics import fmean
 
 from backtest import files as F
 from backtest.backtest import test_rule, untested
-from bot import page, watch
+from bot import page, trial, watch
 from data import fetch, scan, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -90,6 +90,10 @@ def brief(root, now_ms, notes=(), ideas=(), results=(), errors=(), watched=None)
     else:
         lines.append("- The paper bot has not run yet.")
     lines.append(f"- Rules in use: {', '.join(allowed) or 'none'}")
+    on_trial = trial.read(root)
+    if on_trial:
+        lines.append(f"- Paper trial since {on_trial['started'][:10]}: {', '.join(on_trial['rules'])}. "
+                     "These rules failed their tests, so a gain here proves nothing.")
     lines += [f"- {n}: {seen}" for n, seen, _ in looks]
     if blocked:
         lines.append(f"- Blocked by the Risk Wall: {len(blocked)}. Latest: {blocked[-1][17:]}")

@@ -7,6 +7,8 @@ login and no keys.
 - `PLAN.md`: how it works, what it cannot do, and why most rules are expected to fail
 - `HOW-TO.md`: how to read the reports and use the buttons
 - `docs/`: the phone dashboard. It only reads `reports/dashboard.json`
+- The paper trial: once the owner starts it, three rules that failed their tests trade the paper
+  account anyway, labelled as failed. See `HOW-TO.md`
 - `reports/watch.md`: three rules being watched on new prices, with no trades
 - `reports/`: every idea, test and paper trade, good or bad
 

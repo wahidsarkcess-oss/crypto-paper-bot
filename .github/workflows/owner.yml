@@ -6,7 +6,7 @@ on:
         description: What to do
         type: choice
         required: true
-        options: [stop, resume, approve-limits, allow-rule]
+        options: [stop, resume, approve-limits, allow-rule, start-paper-trial]
       rule:
         description: Rule name (only for allow-rule)
         type: string
@@ -27,8 +27,8 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 -m bot.owner "$BUTTON" "$RULE"
       - run: sh bot/save.sh "Owner button"
-      # Stop acts now, not at the next 4-hour run.
-      - if: inputs.button == 'stop'
+      # These two act now, not at the next 4-hour run.
+      - if: inputs.button == 'stop' || inputs.button == 'start-paper-trial'
         run: python3 -m bot.runner
       - if: always()
         run: sh bot/save.sh "Paper bot run"
