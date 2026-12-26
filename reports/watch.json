@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-25 08:27",
- "candles": 2,
+ "updated": "2026-12-26 08:02",
+ "candles": 8,
  "problems": [],
  "rules": {
   "breakout": {
    "closed": 0,
-   "open": 0,
-   "return_pct": 0.0,
-   "t_stat": 0.0,
+   "open": 1,
+   "return_pct": -0.31304893548665946,
+   "t_stat": -151.88813353792344,
    "looks": []
   },
   "month_trend": {
    "closed": 0,
    "open": 2,
-   "return_pct": 0.06946819300608365,
-   "t_stat": 0.0,
+   "return_pct": -0.06723512900481676,
+   "t_stat": -0.17109010759443086,
    "looks": []
   },
   "surge": {
