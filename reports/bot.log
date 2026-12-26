@@ -32,3 +32,7 @@
 2026-12-26 20:06 BTC: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-26 20:06 ETH: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-26 20:06 checked 2 new candle(s), 0 rule(s) in use, 0 fill(s), account $1000.00
+2026-12-26 23:38 the limits are not approved yet, so there are no new trades
+2026-12-26 23:38 BTC: no fresh funding (fapi.binance.com did not answer (HTTP 451))
+2026-12-26 23:38 ETH: no fresh funding (fapi.binance.com did not answer (HTTP 451))
+2026-12-26 23:38 checked 0 new candle(s), 0 rule(s) in use, 0 fill(s), account $1000.00
