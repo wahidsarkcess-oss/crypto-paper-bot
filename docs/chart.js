@@ -278,10 +278,10 @@ const Chart = (() => {
     if (!E.RULES[name]) return { text: "Can't be drawn. It needs extra trading data this page doesn't load." };
     if (S.source === "Kraken") return { text: "Not drawn on the backup prices." };
     if (!facts(name)) return { text: "Its record isn't ready yet." };
-    if (!r) return { text: S.loading ? "Working it out." : "Not enough prices here to draw it." };
+    if (!r) return { text: S.loading || (!S.bars.length && !S.problem) ? "Working it out." : "Not enough prices here to draw it." };
     if (r.ended) return { text: `Drawn only before ${date(data.chart.split_t, true)}. Replay an earlier day to see it.` };
     if (r.open && r.waiting) return { text: `Selling at the next price, bought at ${cash(r.open.entry)}`, short: "Selling at the next price", cls: "down" };
-    if (r.open) return { text: `Buy open from ${cash(r.open.entry)}, now ${rs(r.open.r)}`, cls: tone(r.open.r) };
+    if (r.open) return { text: `Buy open from ${cash(r.open.entry)}, now ${rs(r.open.r)}`, cls: tone(Number(r.open.r.toFixed(1))) };
     if (r.waiting) return { text: "Buy signal. It buys at the next price.", short: "Buys at the next price", cls: "up" };
     return { text: "No trade open, waiting for its signal", short: "No trade open" };
   }
@@ -314,8 +314,8 @@ const Chart = (() => {
     g.clearRect(0, 0, W, H);
     if (!S.bars.length) return;
     const font = (px, bold) => { g.font = `${bold ? 600 : 400} ${px}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`; };
-    font(12);
-    const right = W - Math.ceil(g.measureText(cash(S.bars[last()].h * 1.05)).width) - 14, floor = H - 24, top = 10;
+    font(12, true);
+    const right = W - Math.ceil(g.measureText(cash(S.bars[last()].h * 1.05)).width) - 16, floor = H - 24, top = 10;
     const end = last() - S.back, slot = right / S.span, first = end - S.span + room() + 1;
     const x = (i) => (i - first + 0.5) * slot;
     const a = Math.max(0, Math.floor(first)), b = Math.min(last(), end + room());
@@ -340,6 +340,7 @@ const Chart = (() => {
     const Y = (p) => Math.max(top - 8, Math.min(base + 6, y(p)));
 
     // grid
+    font(12);
     const step = nice(hi - lo, 6), places = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
     g.lineWidth = 1; g.strokeStyle = ink("line"); g.fillStyle = ink("soft"); g.textAlign = "left"; g.textBaseline = "middle";
     const tags = [];
