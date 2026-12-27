@@ -1,0 +1,154 @@
+{
+ "first_t": 1502942400000,
+ "split_t": 1709582400000,
+ "rules": {
+  "bounce": {
+   "settings": {
+    "rsi_below": 25,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "b386bc2bf09322a2",
+   "tested": "2026-12-24 21:57",
+   "older": {
+    "trades": 205,
+    "won": 102,
+    "r": -37.66,
+    "return_pct": -17.36
+   },
+   "unseen": null
+  },
+  "breakout": {
+   "settings": {
+    "high_of": 20,
+    "busy": 1.5,
+    "stop_atr": 2.0
+   },
+   "rule_hash": "971a5da8f9f80bd3",
+   "tested": "2026-12-24 21:57",
+   "older": {
+    "trades": 319,
+    "won": 108,
+    "r": 232.6,
+    "return_pct": 197.863
+   },
+   "unseen": {
+    "trades": 166,
+    "won": 46,
+    "r": 4.08,
+    "return_pct": 0.393
+   }
+  },
+  "funding": {
+   "settings": {
+    "rank_below": 0.05,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "5d6bd7840f127cf6",
+   "tested": "2026-12-24 21:57",
+   "older": {
+    "trades": 274,
+    "won": 146,
+    "r": 50.26,
+    "return_pct": 27.898
+   },
+   "unseen": {
+    "trades": 183,
+    "won": 67,
+    "r": -15.61,
+    "return_pct": -7.661
+   }
+  },
+  "trend": {
+   "settings": {
+    "fast": 20,
+    "slow": 50,
+    "busy": 1.5,
+    "stop_atr": 2.0
+   },
+   "rule_hash": "6095569004a454c5",
+   "tested": "2026-12-24 21:57",
+   "older": {
+    "trades": 76,
+    "won": 25,
+    "r": 19.5,
+    "return_pct": 9.867
+   },
+   "unseen": {
+    "trades": 43,
+    "won": 10,
+    "r": -8.31,
+    "return_pct": -4.177
+   }
+  },
+  "dip": {
+   "settings": {
+    "rsi_below": 25,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "9a3b6fb7c60de302",
+   "tested": "2026-12-24 22:07",
+   "older": {
+    "trades": 566,
+    "won": 357,
+    "r": -35.53,
+    "return_pct": -16.56
+   },
+   "unseen": null
+  },
+  "month_trend": {
+   "settings": {
+    "candles_back": 42,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "b255df61c0fcc244",
+   "tested": "2026-12-24 22:07",
+   "older": {
+    "trades": 717,
+    "won": 203,
+    "r": 171.53,
+    "return_pct": 124.296
+   },
+   "unseen": {
+    "trades": 336,
+    "won": 80,
+    "r": -7.44,
+    "return_pct": -4.645
+   }
+  },
+  "panic": {
+   "settings": {
+    "fall_atr": 2.5,
+    "stop_atr": 3.0
+   },
+   "rule_hash": "e47132230ea3a772",
+   "tested": "2026-12-24 22:07",
+   "older": {
+    "trades": 114,
+    "won": 55,
+    "r": -22.75,
+    "return_pct": -10.866
+   },
+   "unseen": null
+  },
+  "surge": {
+   "settings": {
+    "times_usual": 2.0,
+    "stop_atr": 2.0
+   },
+   "rule_hash": "10f1e171550bfb4e",
+   "tested": "2026-12-24 22:07",
+   "older": {
+    "trades": 192,
+    "won": 74,
+    "r": 204.98,
+    "return_pct": 163.948
+   },
+   "unseen": {
+    "trades": 121,
+    "won": 30,
+    "r": -2.61,
+    "return_pct": -2.08
+   }
+  }
+ }
+}

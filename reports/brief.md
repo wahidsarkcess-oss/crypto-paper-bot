@@ -1,4 +1,4 @@
-# Brief, 2026-12-27 08:03
+# Brief, 2026-12-27 23:55
 
 Paper money only. Paper results are not a promise of profit.
 
@@ -8,7 +8,7 @@ Nothing.
 
 ## Account
 
-- $1000.00, +0.00% since 2026-12-24 (last checked 2026-12-27 05:35 UTC)
+- $1000.00, +0.00% since 2026-12-24 (last checked 2026-12-27 20:38 UTC)
 - Open trades: 0. Buys and sells in the last day: 0
 - Rules in use: none
 
@@ -18,13 +18,13 @@ Nothing.
 
 ## Watching, no trades
 
-- breakout: 0 finished trades, -0.16%, too early
-- month_trend: 1 finished trades, +0.04%, too early
+- breakout: 0 finished trades, -0.06%, too early
+- month_trend: 1 finished trades, +0.21%, too early
 - surge: 0 finished trades, +0.00%, too early
 
 ## Data
 
-- BTC: 20499 candles, 16 missing
+- BTC: 20502 candles, 16 missing
 - BTC: no funding for this month (fapi.binance.com did not answer (HTTP 451))
-- ETH: 20499 candles, 16 missing
+- ETH: 20502 candles, 16 missing
 - ETH: no funding for this month (fapi.binance.com did not answer (HTTP 451))
