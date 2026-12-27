@@ -11,6 +11,20 @@ is still running. Open it in Safari, tap **Share**, then **Add to Home Screen**.
 
 GitHub hosts it for free. The setting is under **Settings**, **Pages**: `main`, `/docs`.
 
+## The chart
+
+The **Chart** tab shows live Bitcoin, Ethereum and gold prices, with the trades each rule would make.
+
+- **Boxes:** red runs from the entry to the stop. Green is the target, or the gain when a rule has none.
+- **Eye:** shows or hides a rule. Tap its name for its record. No rule is proven.
+- **Replay past prices:** plays old prices candle by candle. Later ones stay hidden from you and the rules.
+- **Sell and Buy:** pretend money, kept only on your phone. It isn't the bot's $1,000 account.
+- **Gold:** the PAXG coin, backed by an ounce of gold. No rule has been tested on it.
+
+Bounce, dip and panic are drawn only up to Mar 4 2024 on Bitcoin and Ethereum. They lost on the older
+prices, so their one test on the newer ones was never opened, and the chart doesn't open it either.
+Funding can't be drawn, because the page doesn't load funding figures.
+
 ## Look at it
 
 - `reports/brief.md`: the one-minute brief, new every night

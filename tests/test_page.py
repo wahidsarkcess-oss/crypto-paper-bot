@@ -75,13 +75,17 @@ class PageTest(unittest.TestCase):
         self.assertIn("dashboard not updated", (root / "reports" / "bot.log").read_text())
 
     def test_the_page_can_only_read(self):
-        app = (ROOT / "docs" / "app.js").read_text()
+        app = "".join((ROOT / "docs" / f).read_text() for f in ("app.js", "chart.js", "engine.js"))
         for word in ("innerHTML", "eval(", "method:", "Authorization", "dispatches", "token"):
             self.assertNotIn(word, app)
-        for f in re.findall(r'(?:href|src)="([\w.-]+\.\w+)"', (ROOT / "docs" / "index.html").read_text()):
+        for f in re.findall(r'(?:href|src)="([\w.-]+\.\w+)(?:\?v=\d+)?"', (ROOT / "docs" / "index.html").read_text()):
             self.assertTrue((ROOT / "docs" / f).exists(), f)
         for i in json.loads((ROOT / "docs" / "manifest.webmanifest").read_text())["icons"]:
             self.assertTrue((ROOT / "docs" / i["src"]).exists())
+        # Prices come from two public feeds. No other address can be reached, and none that takes orders.
+        self.assertEqual(set(re.findall(r"https://[\w./-]+", app)) - {"https://github.com/"}, {
+            "https://data-api.binance.vision/api/v3", "https://api.kraken.com/0/public/OHLC",
+            "https://raw.githubusercontent.com/", "https://api.github.com/repos/"})
 
 
 if __name__ == "__main__":

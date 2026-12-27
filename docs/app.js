@@ -1,12 +1,13 @@
 // Paper Bot dashboard. It only reads: one file of the bot's own records, fetched from the
 // project each time the page opens. It holds no key and has no way to trade or change the bot.
+// The chart page is in chart.js, and the sums behind it in engine.js.
 "use strict";
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
 // The timer asks for a run every 4 hours, but GitHub often starts late and can skip one.
 const LIMITS = { bot: { late: 10 * HOUR, stopped: 24 * HOUR }, night: { late: 36 * HOUR, stopped: 48 * HOUR } };
 const COINS = { BTC: "Bitcoin", ETH: "Ethereum" };
-const TITLES = { home: "Paper Bot", trades: "Trades", rules: "Watched rules", tests: "Tests" };
+const TITLES = { home: "Paper Bot", chart: "Chart", trades: "Trades", rules: "Watched rules", tests: "Tests" };
 const SAVED = "paper-bot-records";
 
 const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
@@ -286,7 +287,7 @@ function tests() {
 }
 
 // ---------------------------------------------------------------- drawing and loading
-const VIEWS = { home, trades, rules, tests };
+const VIEWS = { home, chart: () => Chart.view(), trades, rules, tests };
 const current = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "home");
 
 function draw() {

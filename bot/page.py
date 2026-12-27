@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from backtest import files as F
-from bot import trial
+from bot import records, trial
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
 
@@ -120,6 +120,7 @@ def collect(root, now_ms) -> dict:
     night = head.removeprefix("# Brief, ") or None
     desk, bot = account(root, s, log)
     return {"made": F.when(now_ms), "account": desk, "trial": on_trial(root), "watch": watching(root), "tests": tests(root),
+            "chart": records.for_page(root),
             "limits": {"risk_per_trade": s.risk_per_trade, "max_open_trades": s.max_open_trades,
                        "daily_loss_stop": s.daily_loss_stop, "markets": list(s.markets)},
             "runs": {"bot": {"last": bot, "error": last_error(log, False, bot)},

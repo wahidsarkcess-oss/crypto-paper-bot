@@ -12,7 +12,7 @@ from statistics import fmean
 
 from backtest import files as F
 from backtest.backtest import test_rule, untested
-from bot import page, trial, watch
+from bot import page, records, trial, watch
 from data import fetch, scan, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -132,6 +132,10 @@ def main(root, now_ms=None, download=fetch.download) -> int:
                 results.append(test_rule(root, name, now_ms))
             except Exception as e:
                 errors.append(f"testing {name} failed ({type(e).__name__}: {e})")
+        try:
+            records.update(root)
+        except Exception as e:
+            errors.append(f"counting the rules' wins failed ({type(e).__name__}: {e})")
     except Exception as e:
         errors.append(f"{type(e).__name__}: {e}")
     for e in errors:

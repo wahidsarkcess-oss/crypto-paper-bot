@@ -13,5 +13,6 @@
 | Write and test a second batch of four rules | Lead | done, none passed |
 | Watch breakout, month_trend and surge on new prices, no trades | Night shift | running, first figures due Dec 26 2026 |
 | Phone dashboard in `docs/` | Lead | done, online since Dec 25 2026 |
+| Live chart with replay and practice money in `docs/` | Lead | built, tested on made-up prices, online since Dec 28 2026 |
 | Paper trial of the three watched rules, although they failed | Lead | built and tested on made-up prices, waits for the owner's button |
 | Allow a rule to trade on paper | You | later, only if one passes |
