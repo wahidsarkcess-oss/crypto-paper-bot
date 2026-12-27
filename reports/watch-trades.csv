@@ -1,0 +1,2 @@
+rule,number,coin,bought,sold,bought_at,sold_at,result_r,result_usd,why_sold
+month_trend,1,ETH,2026-12-25 04:00,2026-12-26 08:00,1566.53,1566.34,-0.030,-0.149,rule says leave
