@@ -1,18 +1,18 @@
 {
  "last_t": 1798401600000,
  "frozen": false,
- "updated": "2026-12-28 00:06",
+ "updated": "2026-12-28 00:22",
  "started": "2026-12-24 22:00",
  "desk": {
   "cash": 812.9259078706307,
   "pending": [],
   "marks": {
-   "BTC": 49115.45,
-   "ETH": 1575.75
+   "BTC": 49272.65,
+   "ETH": 1580.06
   },
   "day": 20815,
   "day_start": 1000.0,
-  "peak": 1000.0,
+  "peak": 1000.1545068395512,
   "positions": [
    {
     "rule": "month_trend",
@@ -40,6 +40,11 @@
    }
   ]
  },
- "equity": 999.5985812316228,
- "closed": []
+ "equity": 1000.1545068395512,
+ "closed": [],
+ "owner": {
+  "paused": null,
+  "changed": {},
+  "sat_out": []
+ }
 }
