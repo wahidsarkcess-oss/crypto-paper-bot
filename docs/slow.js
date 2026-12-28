@@ -33,7 +33,7 @@ const Slow = (() => {
   function lines(s) {
     const now = [s.now.time, s.now.rule, s.now.hold], old = s.history.filter((p) => time(p[0]) < time(now[0]));
     const points = [...old, now].map(([t, r, h]) => [time(t), r, h]);
-    if (points.length < 2) return null;
+    if (points.length < 2) return el("p.soft.small", null, "A line for each $1,000 appears here after the next check.");
     const W = 340, H = 150, top = 10, bottom = 140, right = W - 52, all = points.flatMap((p) => [p[1], p[2]]);
     const mid = (Math.min(...all) + Math.max(...all)) / 2, half = Math.max((Math.max(...all) - Math.min(...all)) / 2 * 1.15, s.money * 0.01);
     const x = (t) => 4 + (right - 8) * (t - points[0][0]) / (points[points.length - 1][0] - points[0][0]), y = (v) => bottom - (bottom - top) * (v - mid + half) / (2 * half);
