@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28 06:11",
+ "made": "2026-12-28 09:12",
  "account": {
   "start": 1000.0,
   "equity": 996.9598839675782,
@@ -120,18 +120,18 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": "2026-12-27 23:55",
-  "candles": 17,
+  "updated": "2026-12-28 09:12",
+  "candles": 20,
   "problems": [],
   "rules": [
    {
     "name": "breakout",
     "line": "Buy when the price closes above its recent high on busy trading; leave below its recent low.",
     "seen": {
-     "closed": 0,
-     "open": 1,
-     "return_pct": -0.05829795246622416,
-     "t_stat": -0.20651113417803274,
+     "closed": 1,
+     "open": 0,
+     "return_pct": -0.5000000000000004,
+     "t_stat": -2.0843972997768447,
      "looks": []
     }
    },
@@ -141,8 +141,8 @@
     "seen": {
      "closed": 1,
      "open": 2,
-     "return_pct": 0.2105094996792234,
-     "t_stat": 0.0,
+     "return_pct": -0.4879670109811718,
+     "t_stat": -0.9312444315685515,
      "looks": []
     }
    },
@@ -159,6 +159,16 @@
    }
   ],
   "trades": [
+   {
+    "rule": "breakout",
+    "coin": "ETH",
+    "bought": "2026-12-25 12:00",
+    "sold": "2026-12-28 04:00",
+    "bought_at": "1611.79",
+    "sold_at": "1537.27",
+    "result_usd": "-5.000",
+    "why_sold": "stop"
+   },
    {
     "rule": "month_trend",
     "coin": "ETH",
@@ -455,6 +465,18 @@
    "slippage": 0.001
   }
  },
+ "slow": {
+  "start": "2026-12-28 09:15",
+  "money": 1000.0,
+  "average_days": 200,
+  "cost_each_way": 0.002,
+  "looks": [
+   "2027-12-27 00:00",
+   "2028-12-25 00:00",
+   "2029-12-24 00:00"
+  ],
+  "now": null
+ },
  "limits": {
   "risk_per_trade": 0.005,
   "max_open_trades": 3,
@@ -470,7 +492,7 @@
    "error": null
   },
   "night": {
-   "last": "2026-12-27 23:55",
+   "last": "2026-12-28 09:12",
    "error": null
   }
  }
