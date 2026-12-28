@@ -15,5 +15,5 @@
 | Phone dashboard in `docs/` | Lead | done, online since Dec 25 2026 |
 | Live chart with replay and practice money in `docs/` | Lead | built, tested on made-up prices, online since Dec 28 2026 |
 | Paper trial of the three watched rules, although they failed | Lead | running since Dec 28 2026, started by the owner |
-| Owner's controls for the paper trades, on the dashboard | Lead | built, tested on made-up prices and orders |
+| Owner's controls for the paper trades, on the dashboard | Lead | online since Dec 28 2026, tested on made-up prices and orders |
 | Allow a rule to trade on paper | You | later, only if one passes |
