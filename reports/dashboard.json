@@ -479,7 +479,72 @@
    "2028-12-25 00:00",
    "2029-12-24 00:00"
   ],
-  "now": null
+  "now": {
+   "time": "2026-12-28 09:15",
+   "price": 48181.74,
+   "rule": 1000.0,
+   "hold": 997.9399352158695
+  },
+  "start_price": 48184.64,
+  "latest": {
+   "day": "2026-12-27",
+   "close": 49282.2,
+   "average": 68379.75475,
+   "above": false
+  },
+  "checked": "2026-12-28 09:15",
+  "problem": null,
+  "code_changed": false,
+  "costs": 0.0,
+  "hold_cost": 2.0,
+  "quarters": [
+   {
+    "in_btc": false,
+    "chosen": "2026-12-28",
+    "next": "2027-01-25 00:00"
+   },
+   {
+    "in_btc": false,
+    "chosen": "2026-12-28",
+    "next": "2027-01-04 00:00"
+   },
+   {
+    "in_btc": false,
+    "chosen": "2026-12-28",
+    "next": "2027-01-11 00:00"
+   },
+   {
+    "in_btc": false,
+    "chosen": "2026-12-28",
+    "next": "2027-01-18 00:00"
+   }
+  ],
+  "choice": {
+   "week": "2026-12-28",
+   "quarters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "price": 48184.64,
+   "source": "Binance",
+   "day": "2026-12-27",
+   "close": 49282.2,
+   "average": 68379.75475,
+   "above": false
+  },
+  "next": "2027-01-04 00:00",
+  "history": [
+   [
+    "2026-12-28 09:15",
+    1000.0,
+    997.9999999999999
+   ]
+  ],
+  "trades": [],
+  "trade_count": 0,
+  "done": []
  },
  "limits": {
   "risk_per_trade": 0.005,
