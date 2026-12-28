@@ -55,3 +55,4 @@
 2026-12-28 00:06 BTC: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-28 00:06 ETH: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-28 00:06 checked 1 new candle(s), 3 rule(s) in use, 3 of them on trial, 2 fill(s), account $999.63
+2026-12-28 00:06 OWNER Paper trial on and limits approved: breakout, month_trend, surge may trade on paper although they failed their tests
