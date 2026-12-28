@@ -75,11 +75,14 @@ class PageTest(unittest.TestCase):
         self.assertIn("dashboard not updated", (root / "reports" / "bot.log").read_text())
 
     def test_the_page_can_only_read(self):
-        app = "".join((ROOT / "docs" / f).read_text() for f in ("app.js", "chart.js", "engine.js"))
+        app = "".join((ROOT / "docs" / f).read_text() for f in ("app.js", "chart.js", "control.js", "engine.js"))
         for word in ("innerHTML", "eval(", "method:", "Authorization", "dispatches", "token"):
             self.assertNotIn(word, app)
         for f in re.findall(r'(?:href|src)="([\w.-]+\.\w+)(?:\?v=\d+)?"', (ROOT / "docs" / "index.html").read_text()):
             self.assertTrue((ROOT / "docs" / f).exists(), f)
+        # An order is only ever a link to a new issue, which the owner submits on GitHub.
+        self.assertEqual(re.findall(r"issues/new", app), ["issues/new"])
+        self.assertIn("form-action 'none'", (ROOT / "docs" / "index.html").read_text())
         for i in json.loads((ROOT / "docs" / "manifest.webmanifest").read_text())["icons"]:
             self.assertTrue((ROOT / "docs" / i["src"]).exists())
         # Prices come from two public feeds. No other address can be reached, and none that takes orders.

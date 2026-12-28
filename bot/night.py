@@ -28,7 +28,7 @@ def review(root) -> list[tuple]:
     closed = json.loads(state.read_text())["closed"] if state.exists() else []
     won = {r["rule"]: r for r in F.rows(reports / "winners.csv")}
     for name in allowed_rules(root):
-        mine = [t for t in closed if t["rule"] == name]
+        mine = [t for t in closed if t["rule"] == name and not t.get("by_owner")]   # not the owner's own sales
         if name not in won:
             continue
         if len(mine) < MIN_REVIEW_TRADES:

@@ -723,7 +723,7 @@ const Chart = (() => {
     u.root = el("div.live", null, u.markets.box, el("div.quote", null, u.price, u.change, u.source), u.gold, u.problem,
       el("div.between.tools", null, u.sizes.box, el("div.zoom", null, button("tool", "\u2212", zoom(1.35), "Show more candles"), button("tool", "+", zoom(0.74), "Show fewer candles"))),
       u.plot, u.readout, u.enter, u.bar, u.end,
-      el("div.deal", null, u.sell, u.buy), el("p.soft.small.center", null, "Sell and Buy use pretend money. Nothing here can place a real trade."), u.ticket, u.book,
+      el("div.deal", null, u.sell, u.buy), el("p.soft.small.center", null, "Sell and Buy here are practice, kept on this phone. To control the bot's own trades, open ", el("a", { href: "#trades" }, "Trades"), "."), u.ticket, u.book,
       el("h2", null, "Strategies"), el("p.soft.small", null, "None of these has been proven to make a profit. Tap the eye to draw one, or its name to see its record."),
       el("div.card.list.rules", null, u.rules.map((x) => x[1].box)),
       el("details.card.more", null, el("summary", null, "How to read this", chevron()), el("dl", null,
@@ -748,5 +748,10 @@ const Chart = (() => {
     setTimeout(() => { if (!ui.root.isConnected) return; refresh(); if (!S.replay) { if (S.bars.length) tick(); else if (!S.loading) start(); } settleLive(); }, 0);
     return [ui.root];
   }
-  return { view: chartView };
+  // The price right now, for the bot's own trades on the Trades page.
+  async function quote(market) {
+    const bars = await binance(market, "15m", "&limit=1").catch(() => kraken(market, "15m"));
+    return bars[bars.length - 1].c;
+  }
+  return { view: chartView, quote };
 })();

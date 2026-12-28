@@ -79,6 +79,24 @@ def kraken_candles(coin, fetch=get):
     return [Candle(int(x[0]) * 1000, *map(float, (x[1], x[2], x[3], x[4], x[6]))) for x in lists[0]]
 
 
+def minutes(coin, start_ms, end_ms, fetch=get):
+    """One-minute candles from start_ms to end_ms, at most one 4-hour candle's worth. Used after the
+    owner moves a stop or target, to tell prices from before the change from those after it."""
+    first = -(-start_ms // 60_000) * 60_000
+    try:
+        page = _json(fetch(f"{BINANCE}?symbol={coin}USDT&interval=1m&limit=300&endTime={end_ms - 1}&startTime={first}"), "Binance")
+        if not isinstance(page, list):
+            raise DataError("Binance sent an error instead of prices")
+        return [Candle(int(x[0]), *map(float, x[1:6])) for x in page]
+    except DataError:
+        data = _json(fetch(f"{KRAKEN}?pair={KRAKEN_NAMES[coin]}&interval=1"), "Kraken")
+        if data.get("error"):
+            raise DataError("Kraken sent an error instead of prices") from None
+        rows = next(v for k, v in data["result"].items() if k != "last")
+        return [Candle(int(x[0]) * 1000, *map(float, (x[1], x[2], x[3], x[4], x[6])))
+                for x in rows if first <= int(x[0]) * 1000 < end_ms]
+
+
 def funding_files(coin, now_ms, fetch=get):
     """Funding from Binance's monthly files. The running month is not in them."""
     end, (y, m), out = datetime.fromtimestamp(now_ms / 1000, timezone.utc), FIRST_FUNDING, []

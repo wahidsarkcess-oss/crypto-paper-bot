@@ -1,0 +1,37 @@
+name: Owner orders
+# The dashboard's buttons. Each one is a new issue that the owner submits on GitHub.
+# An issue from anyone else starts nothing: the job is skipped, and bot/orders.py checks again.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  run:
+    if: github.event.issue.user.id == github.repository_owner_id && startsWith(github.event.issue.title, 'Bot order ')
+    # The same queue as the bot's own runs, so two never write the account at once. GitHub keeps
+    # only one run waiting: if this one is dropped, the run that took its place does the order.
+    concurrency:
+      group: bot
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}                 # the newest records, not those from when the order was sent
+      - name: Carry out and save
+        run: |
+          for n in 1 2 3; do
+            python3 -m bot.orders
+            if sh bot/save.sh "Owner order"; then exit 0; fi
+            # Something else saved first. Start again from the newest records.
+            git rebase --abort || true
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          exit 1
+      - run: python3 -m bot.orders answer

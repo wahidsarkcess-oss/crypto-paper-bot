@@ -1,5 +1,6 @@
-// Paper Bot dashboard. It only reads: one file of the bot's own records, fetched from the
-// project each time the page opens. It holds no key and has no way to trade or change the bot.
+// Paper Bot dashboard. It reads one file of the bot's own records, fetched from the project each
+// time the page opens. It holds no key and can't change the bot by itself: the controls in
+// control.js write an order that the owner submits on GitHub.
 // The chart page is in chart.js, and the sums behind it in engine.js.
 "use strict";
 
@@ -83,7 +84,8 @@ function status(now) {
   const restart = (name) => ["No prices are lost. To start it again, open ", link("/actions", "Actions on GitHub"), `, choose ${name}, then Run workflow. If you see Enable workflow, press that first.`];
   if (bot.level === "bad") alert(true, bot.error ? "The last check hit a problem" : "The paper bot has not checked in for over a day", ...(bot.error ? [`${bot.error.text} (${moment(time(bot.error.time), now)}). It tries again at the next check.`] : restart("Paper bot")));
   if (night.level === "bad") alert(true, night.error ? "Last night's update hit a problem" : "The nightly update has not run for 2 days", ...(night.error ? [`${night.error.text}. It tries again tonight.`] : restart("Night shift")));
-  if (data.account.stopped) alert(false, "The stop switch is on", "Every paper trade is closed and nothing new will open until you clear it on GitHub.");
+  if (data.account.stopped) alert(false, "The stop switch is on", "Every paper trade is sold and nothing new opens until you resume it, under ", el("a", { href: "#trades" }, "Trades"), ".");
+  else if (data.account.paused) alert(false, "Buying is paused", "Open trades carry on. Nothing new opens until you allow it, under ", el("a", { href: "#trades" }, "Trades"), ".");
   for (const p of (data.watch && data.watch.problems) || []) alert(true, "The rule watch has a problem", p);
   return out;
 }
@@ -96,8 +98,8 @@ const onTrial = (name) => Boolean(data.trial) && failed(name);
 function trialCard() {
   const t = data.trial, a = data.account;
   if (!t) return null;
-  const ready = t.rules.length > 0, on = ready && a.limits_approved && !a.stopped;
-  const why = a.stopped ? "The stop switch is on, so nothing new opens." : !ready ? "None of its rules can be used right now, so nothing new opens."
+  const ready = t.rules.length > 0, on = ready && a.limits_approved && !a.stopped && !a.paused;
+  const why = a.stopped ? "The stop switch is on, so nothing new opens." : a.paused ? "You paused buying, so nothing new opens." : !ready ? "None of its rules can be used right now, so nothing new opens."
     : "The risk folder changed since you approved it, so nothing new opens.";
   return el("section.card.trial", null,
     el("div.between", null, el("h3", null, "Paper trial"), el("span.tag.warn", null, "Failed their tests")),
@@ -194,9 +196,10 @@ function home(now) {
     el("div.num", null, el("div", null, h.last ? moment(h.last, now).replace(/^t/, "T").replace(/^y/, "Y") : "Not yet"), h.last ? el("div.soft.small", null, ago(now - h.last)) : null));
   const quiet = whyQuiet(), line = chart(now);
   const openNow = data.account.open;
-  return [...status(now), note(), line, trialCard(),
+  return [...Control.news(), ...status(now), note(), line, trialCard(),
     quiet ? el("div", null, el("h2", null, "Trades"), quiet) : el("div", null, el("h2", null, "Trades"),
-      el("a.card.rowlink", { href: "#trades" }, el("div.between", null, el("span", null, `${plural(openNow.length, "open trade")}, ${data.account.closed_count.toLocaleString("en-US")} finished`), chevron()))),
+      el("a.card.rowlink", { href: "#trades" }, el("div.between", null, el("span", null, `${plural(openNow.length, "open trade")}, ${data.account.closed_count.toLocaleString("en-US")} finished`), chevron()),
+        el("div.soft.small", null, "Close a trade, set where it sells, pause or stop the bot"))),
     w ? el("div", null, el("h2", null, "Progress of the watched rules"),
       el("div.card.list", null, w.rules.map((r) => {
         const p = progress(r), a = answer(r);
@@ -217,16 +220,20 @@ function trades(now) {
   const a = data.account, w = data.watch;
   const empty = (head, text) => el("div.card.empty", null, el("h3", null, head), el("p", null, text));
   const span = (from, to) => `${date(time(from))} to ${date(time(to))}`;
-  return [el("p.soft", null, "Every trade here uses paper money. Results are after fees."),
-    trialCard(),
+  return [...Control.news(),
+    el("p.soft", null, "These are the bot's own trades, with its $1,000 of paper money. The cost of selling comes off when a trade ends."),
+    Control.bot(),
     el("h2", null, "Open now"),
-    a.open.length ? el("div.card.list", null, a.open.map((t) => tradeRow(t.rule, t.coin, t.pnl, [
-      `Bought at ${money(t.entry)}, ${moment(time(t.opened), now)}`, `Last seen at ${money(t.price)}. Sells if it falls to ${money(t.stop)}`, onTrial(t.rule) && "Paper trial: this rule failed its tests"])))
+    a.open.length ? el("div.card.list", null, a.open.map((t) => Control.trade(t, now)))
       : empty("Nothing is open", `The bot can hold up to ${data.limits.max_open_trades} trades at once and risks at most ${percent(100 * data.limits.risk_per_trade).replace("+", "")} of the account on each.`),
+    ...Control.waitsFor(),
     el("h2", null, "Finished"),
     a.closed.length ? el("div.card.list", null, a.closed.map((t) => tradeRow(t.rule, t.coin, t.pnl, [
-      `${money(t.entry)} to ${money(t.exit)}, ${span(t.opened, t.sold)}`, `Sold because: ${t.reason}`, onTrial(t.rule) && "Paper trial: this rule failed its tests"])))
+      `${money(t.entry)} to ${money(t.exit)}, ${span(t.opened, t.sold)}`, t.by_owner === "closed" ? "You sold this one, so it doesn't show how the rule does" : `Sold because: ${t.reason}`,
+      t.by_owner === "changed" && "You changed its sell prices, so it doesn't show how the rule does", onTrial(t.rule) && "Paper trial: this rule failed its tests"])))
       : empty("No finished trades", "Each one will be listed here with what it made or lost."),
+    Control.past(now),
+    trialCard(),
     a.closed_count > a.closed.length ? el("p.soft.small", null, `Showing the newest ${a.closed.length} of ${a.closed_count}. The rest are on GitHub.`) : null,
     w ? el("p.closing", null, data.trial ? "The watch keeps its own separate score, under " : "The watched rules place no trades. What they would have done is under ", el("a", { href: "#rules" }, "Rules"), ".") : null];
 }
@@ -305,12 +312,13 @@ function draw() {
   }
 }
 
-async function fetchRecords() {
+async function fetchRecords(newest) {
   const stamp = Math.floor(Date.now() / 60e3);
   const sources = PROJECT ? [
     [`https://raw.githubusercontent.com/${owner}/${repo}/main/${FILE}?t=${stamp}`, {}],
     [`https://api.github.com/repos/${owner}/${repo}/contents/${FILE}?ref=main`, { headers: { Accept: "application/vnd.github.raw+json" } }],
   ] : [[`../${FILE}`, {}]];
+  if (newest) sources.reverse();        // right after an order: the first address can lag a little
   let wrong;
   for (const [url, options] of sources) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12e3);
@@ -325,13 +333,14 @@ async function fetchRecords() {
   throw wrong;
 }
 
-async function load() {
+async function load(newest) {
   if (busy) return;
   busy = true;
   const button = document.getElementById("refresh");
   button.classList.add("busy");
   try {
-    data = await fetchRecords();
+    const d = await fetchRecords(newest);
+    if (!data || !(d.made < data.made)) data = d;
     offline = false;
     loadedAt = Date.now();
     try { localStorage.setItem(SAVED, JSON.stringify(data)); } catch (e) { /* private browsing */ }
@@ -346,8 +355,8 @@ async function load() {
   draw();
 }
 
-window.addEventListener("hashchange", () => { draw(); window.scrollTo(0, 0); });
-document.getElementById("refresh").addEventListener("click", load);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (Date.now() - loadedAt > 5 * 60e3) load(); else draw(); } });
+window.addEventListener("hashchange", () => { draw(); window.scrollTo(0, 0); Control.refreshPrices(); });
+document.getElementById("refresh").addEventListener("click", () => { load(); Control.wake(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (Date.now() - loadedAt > 5 * 60e3) load(); else if (!Control.typing()) draw(); Control.wake(); } });
 draw();
-load();
+load().then(Control.wake);

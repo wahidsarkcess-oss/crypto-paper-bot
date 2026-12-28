@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}
       - run: python3 -m bot.night
       - if: always()
         run: sh bot/save.sh "Night shift"

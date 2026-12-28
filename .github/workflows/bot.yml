@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write                         # to answer the owner's orders
 concurrency:
   group: bot
   cancel-in-progress: false
@@ -12,8 +13,18 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}
+      # Orders that are still waiting, for example because their own run was dropped.
+      - run: python3 -m bot.orders
+        continue-on-error: true
       - run: python3 -m bot.runner
-      - if: always()
+      - id: save
+        if: always()
         run: sh bot/save.sh "Paper bot run"
+      - if: always() && steps.save.outcome == 'success'
+        run: python3 -m bot.orders answer
+        continue-on-error: true

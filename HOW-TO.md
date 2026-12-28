@@ -7,7 +7,30 @@ These buttons work once the project is on GitHub.
 
 The page in `docs/` shows the account, the trades, the watched rules, the tests and whether the bot
 is still running. Open it in Safari, tap **Share**, then **Add to Home Screen**. It reads
-`reports/dashboard.json`, which the bot rewrites on every run. It has no buttons that change anything.
+`reports/dashboard.json`, which the bot rewrites on every run.
+
+## Control the trades
+
+Open **Trades** on the dashboard. Each button writes an order and opens GitHub. Tap the green
+button there to send it, then go back to the dashboard, which shows what became of it.
+
+- **Close now:** sells that trade at the price when the order arrives, with the usual costs.
+- **Set sell prices:** where the trade sells if the price falls or rises. The lower one can only
+  move up, so an order never adds risk. The rule can still sell the trade earlier.
+- **Pause buying:** no new trades. Open ones carry on. **Allow buying** ends it.
+- **Stop everything:** sells every trade and blocks new ones until you press **Resume**. It is the
+  same switch as the stop and resume buttons below.
+
+Only orders from your own GitHub account count. An issue from anyone else is ignored. No password
+or key is on the page. Orders are public, like the rest of the project, and kept in
+`reports/orders.json`.
+
+After you sell a trade, its rule doesn't buy that coin straight back. It waits until its signal
+has gone away and a new one comes. A trade you closed or changed is marked, because it no longer
+shows how the rule does by itself. The watch in `reports/watch.md` is not affected.
+
+If prices don't load, an order waits and the bot tries again at its next check. After a day it is
+dropped, except for stop.
 
 GitHub hosts it for free. The setting is under **Settings**, **Pages**: `main`, `/docs`.
 
@@ -18,7 +41,7 @@ The **Chart** tab shows live Bitcoin, Ethereum and gold prices, with the trades 
 - **Boxes:** red runs from the entry to the stop. Green is the target, or the gain when a rule has none.
 - **Eye:** shows or hides a rule. Tap its name for its record. No rule is proven.
 - **Replay past prices:** plays old prices candle by candle. Later ones stay hidden from you and the rules.
-- **Sell and Buy:** pretend money, kept only on your phone. It isn't the bot's $1,000 account.
+- **Sell and Buy:** pretend money, kept only on your phone. It isn't the bot's $1,000 account, which you control under **Trades**.
 - **Gold:** the PAXG coin, backed by an ounce of gold. No rule has been tested on it.
 
 Bounce, dip and panic are drawn only up to Mar 4 2024 on Bitcoin and Ethereum. They lost on the older

@@ -15,6 +15,7 @@ from backtest import rules as R
 from backtest.desk import Desk
 from backtest.view import STEP, WARMUP, Series
 from bot import page, trial
+from bot.hands import Hands
 from data import fetch, store
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
@@ -46,7 +47,8 @@ def active_rules(root):
     return ready, notes
 
 
-def run(root, now_ms=None, latest=fetch.latest) -> dict:
+def run(root, now_ms=None, latest=fetch.latest, minutes=fetch.minutes, order=None) -> dict:
+    """One check. `order` is one order from the owner, already read by bot.orders."""
     root, now_ms = Path(root), now_ms or int(time.time() * 1000)
     reports = root / "reports"
 
@@ -61,7 +63,16 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
     ready, notes = ready + on_trial, notes + more
     flag = root / "STOP.flag"
     fills, decisions = [], []
-    desk = Desk(s, Wall(s), on_fill=lambda **k: fills.append(k), on_block=lambda **k: decisions.append(k))
+    state_file = reports / "state.json"
+    state = json.loads(state_file.read_text()) if state_file.exists() else {}
+    hands = Hands(state.get("owner"), minutes)   # what the owner did by hand
+
+    def filled(**k):
+        if k["side"] == "SELL":
+            hands.sold(desk, k)
+        fills.append(k)
+
+    desk = Desk(s, Wall(s), on_fill=filled, on_block=lambda **k: decisions.append(k))
     desk.limits_approved = is_approved(root)
     if not desk.limits_approved:
         changed = (root / "risk" / "APPROVED").exists()
@@ -70,8 +81,6 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
     # The strictest comparison: the smallest worst drop among the rules in use.
     desk.worst_test_drawdown = min((d for _, _, d in ready), default=None)
 
-    state_file = reports / "state.json"
-    state = json.loads(state_file.read_text()) if state_file.exists() else {}
     if state:
         desk.restore(state["desk"])
     frozen = state.get("frozen", False)
@@ -80,7 +89,7 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
         notes.append("the STOP switch was cleared by you")
 
     # Prices for every market. If one is missing, nothing changes and the next run catches up.
-    series, live = {}, {}
+    series, live, running = {}, {}, {}
     for coin in s.markets:
         raw, funding, more = latest(coin, now_ms)
         notes += more
@@ -89,20 +98,27 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
             raise store.DataError(f"{coin}: no closed candles")
         series[coin] = Series(coin, done, [f for f in funding if f[0] <= now_ms])
         live[coin] = raw[-1].c
+        running[coin] = raw[-1] if raw[-1].t + STEP > now_ms else None
 
     newest = max(x.candles[-1].t for x in series.values())
     fresh = now_ms - (newest + STEP) < STEP and all(x.candles[-1].t == newest for x in series.values())
     if not fresh:
+        if order and "coin" in order:
+            raise store.DataError("the newest prices are missing")
         notes.append("the newest candle is old or missing, so there are no new trades")
 
     last = state.get("last_t", newest - STEP)
     missed = sorted({c.t for x in series.values() for c in x.candles if last < c.t <= newest})
     for t in missed:                           # stops and targets on every candle since last time
-        desk.manage({k: x.candles[x.index[t]] for k, x in series.items() if t in x.index})
+        hands.manage(desk, {k: x.candles[x.index[t]] for k, x in series.items() if t in x.index})
     if len(missed) > 1:
         log(f"caught up on {len(missed)} candles")
 
+    if order:
+        desk.mark(now_ms, live)
+    answer = hands.apply(desk, order, now_ms, F.when(now_ms), live, running) if order else None
     desk.stop_flag = flag.exists()
+    hands.stopped_by_owner = desk.stop_flag and "by the owner" in flag.read_text()
     account = desk.account()
     if not desk.stop_flag and desk.wall.must_freeze(account):
         drop = desk.wall.drawdown(account)
@@ -121,7 +137,8 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
             for rule, p, _ in ready:
                 try:
                     before = list(desk.pending)
-                    desk.decide(places, [(rule, p)])
+                    mine = {k: v for k, v in places.items() if not hands.sits_out(rule, p, k, *v)}
+                    desk.decide(mine, [(rule, p)], entries=not hands.paused)
                 except Exception as e:         # one broken rule must not stop the others
                     desk.pending = before
                     notes.append(f"{rule.NAME}: error, skipped ({type(e).__name__}: {e})")
@@ -130,7 +147,8 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
 
     F.write_json(state_file, {"last_t": newest, "frozen": frozen, "updated": F.when(now_ms),
                               "started": state.get("started", F.when(now_ms)), "desk": desk.save(),
-                              "equity": desk.equity(), "closed": state.get("closed", []) + desk.closed})
+                              "equity": desk.equity(), "closed": state.get("closed", []) + desk.closed,
+                              "owner": hands.save()})
     if fills:
         F.add(reports / "trades.csv", F.TRADES, [{
             "time": F.when(f["t"]), "side": f["side"], "price": f"{f['price']:.2f}", "size": f"{f['qty']:.8f}",
@@ -138,12 +156,15 @@ def run(root, now_ms=None, latest=fetch.latest) -> dict:
             "coin": f["coin"], "rule": f["rule"]} for f in fills])
     for d in decisions:
         F.log(reports / "risk.log", f"{'ALLOWED' if d['ok'] else 'BLOCKED'} {d['rule']} {d['coin']}: {d['reason']}", now_ms)
+    if hands.paused:
+        notes.append("buying is paused by you")
+    notes += hands.notes
     for n in notes:
         log(n)
     log(f"checked {len(missed)} new candle(s), {len(ready)} rule(s) in use, "
         + (f"{len(on_trial)} of them on trial, " if on_trial else "") + f"{len(fills)} fill(s), "
         f"account ${desk.equity():.2f}")
-    return {"fills": fills, "decisions": decisions, "notes": notes, "equity": desk.equity(), "desk": desk}
+    return {"fills": fills, "decisions": decisions, "notes": notes, "equity": desk.equity(), "desk": desk, "answer": answer}
 
 
 def main(root) -> int:

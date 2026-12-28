@@ -11,14 +11,14 @@ import time
 from pathlib import Path
 
 from backtest import files as F
-from bot import records, trial
+from bot import hands, records, trial
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
 
-OUT, WATCH = "dashboard.json", "watch.json"
+OUT, WATCH, ORDERS = "dashboard.json", "watch.json", "orders.json"
 CHECKED = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d) checked .* account \$([\d.]+)$")
 ERROR = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d) ERROR (night shift: )?(.*)$")
-KEEP_POINTS, KEEP_TRADES = 200, 50
+KEEP_POINTS, KEEP_TRADES, KEEP_ORDERS = 200, 50, 20
 
 
 def _json(path):
@@ -53,18 +53,24 @@ def last_error(lines, night, since):
 
 def account(root, s, log):
     state = _json(root / "reports" / "state.json")
+    flag = root / "STOP.flag"
     out = {"start": s.paper_money, "equity": s.paper_money, "started": None, "open": [], "closed": [],
-           "closed_count": 0, "history": history(log), "stopped": (root / "STOP.flag").exists(),
-           "limits_approved": is_approved(root), "rules_in_use": allowed_rules(root)}
+           "closed_count": 0, "history": history(log), "stopped": flag.exists(),
+           "limits_approved": is_approved(root), "rules_in_use": allowed_rules(root),
+           "stopped_by_you": flag.exists() and "by the owner" in flag.read_text(), "paused": None, "sat_out": [], "orders": (_json(root / "reports" / ORDERS) or [])[-KEEP_ORDERS:][::-1]}
     if not state:
         return out, None
-    marks = state["desk"]["marks"]
+    marks, own = state["desk"]["marks"], state.get("owner") or {}
+    out |= {"paused": own.get("paused"), "sat_out": own.get("sat_out", [])}
     for p in state["desk"]["positions"]:
         now = marks.get(p["coin"], p["entry"])
         out["open"].append({"rule": p["rule"], "coin": p["coin"], "opened": F.when(p["entry_t"]), "qty": p["qty"],
-                            "entry": p["entry"], "stop": p["stop"], "price": now, "pnl": p["qty"] * now - p["paid"]})
+                            "entry": p["entry"], "stop": p["stop"], "price": now, "pnl": p["qty"] * now - p["paid"],
+                            "id": p["entry_t"], "paid": p["paid"], "target": p["target"],
+                            "changed": hands.key(p["rule"], p["coin"], p["entry_t"]) in own.get("changed", {})})
     done = [{"rule": t["rule"], "coin": t["coin"], "opened": F.when(t["entry_t"]), "sold": F.when(t["exit_t"]),
-             "entry": t["entry"], "exit": t["exit"], "pnl": t["pnl"], "reason": t["reason"]} for t in state["closed"]]
+             "entry": t["entry"], "exit": t["exit"], "pnl": t["pnl"], "reason": t["reason"],
+             "by_owner": t.get("by_owner")} for t in state["closed"]]
     out |= {"equity": state["equity"], "started": state["started"], "closed": done[-KEEP_TRADES:][::-1],
             "closed_count": len(done)}
     return out, state["updated"]

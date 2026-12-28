@@ -43,3 +43,4 @@ That file is the only place settings live. Never copy the numbers elsewhere.
 - `python3 -m tests.luck 15`: how often luck alone passes.
 - After the Skeptic answers, add a row to `reports/verdicts.csv`: rule,date,verdict,reason (PASS or KILL).
 - Never run `bot.owner` or `risk.approve`, and never edit `risk/allowed_rules.txt`. Those are the owner's.
+- Never open an issue that starts with `Bot order`. That is how the owner gives orders, see `HOW-TO.md`.
