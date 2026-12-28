@@ -315,7 +315,7 @@ const Chart = (() => {
     if (!S.bars.length) return;
     const font = (px, bold) => { g.font = `${bold ? 600 : 400} ${px}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`; };
     font(12, true);
-    const right = W - Math.ceil(g.measureText(cash(S.bars[last()].h * 1.05)).width) - 16, floor = H - 24, top = 10;
+    const widest = cash(S.bars[last()].h * 1.05), right = W - Math.ceil(Math.max(g.measureText(widest).width, widest.length * 7)) - 14, floor = H - 24, top = 10;
     const end = last() - S.back, slot = right / S.span, first = end - S.span + room() + 1;
     const x = (i) => (i - first + 0.5) * slot;
     const a = Math.max(0, Math.floor(first)), b = Math.min(last(), end + room());
