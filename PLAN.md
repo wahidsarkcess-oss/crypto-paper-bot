@@ -142,6 +142,10 @@ The owner asked on Dec 26 2026 for the bot to place paper trades with those thre
 failed. That is the paper trial in `HOW-TO.md`. It starts only with the owner's button, uses the
 same limits, and changes no test result and nothing in the watch.
 
+On Dec 28 2026 the owner said yes to a slow Bitcoin rule beside just holding Bitcoin, each with its own
+pretend $1,000, on new prices only. The terms were fixed first, in `reports/slow-plan.md`. It is apart from the paper account,
+the watch and the owner's controls.
+
 Binance refuses its newest funding figures to GitHub's machines, so a rule that needs funding
 could be tested but not traded live.
 

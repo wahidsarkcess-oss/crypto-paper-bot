@@ -28,3 +28,12 @@ jobs:
       - if: always() && steps.save.outcome == 'success'
         run: python3 -m bot.orders answer
         continue-on-error: true
+      # The slow Bitcoin rule: its own pretend money, after the bot's own work is saved.
+      # Nothing here can hold up or change the bot.
+      - if: always() && steps.save.outcome == 'success'
+        run: python3 -m bot.slow
+        timeout-minutes: 3
+        continue-on-error: true
+      - if: always() && steps.save.outcome == 'success'
+        run: sh bot/save.sh "Slow rule"
+        continue-on-error: true

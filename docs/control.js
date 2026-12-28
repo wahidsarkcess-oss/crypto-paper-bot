@@ -139,6 +139,7 @@ const Control = (() => {
     };
     return el("section.card.control", null, el("div.between", null, el("h3", null, "The bot"), el("span.tag" + state[1], null, state[0])),
       el("p.soft.small", null, a.stopped ? "Every trade is sold and nothing new opens." : a.paused ? `Paused ${moment(time(a.paused), Date.now())}. Open trades still sell by themselves.` : "It checks about every 4 hours, and buys and sells on its own."),
+      data.slow ? el("p.soft.small", null, "These buttons don't touch the ", el("a", { href: "#slow" }, "slow Bitcoin rule"), ". It has its own pretend money and carries on.") : null,
       a.stopped ? el("div.pair", null, ask("resume", "Resume")) : el("div.pair", null, a.paused ? ask("unpause", "Allow buying") : ask("pause", "Pause buying"), ask("stop", "Stop everything")),
       panel && panels[panel.key] ? panels[panel.key]() : null);
   }

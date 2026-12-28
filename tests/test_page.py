@@ -75,7 +75,7 @@ class PageTest(unittest.TestCase):
         self.assertIn("dashboard not updated", (root / "reports" / "bot.log").read_text())
 
     def test_the_page_can_only_read(self):
-        app = "".join((ROOT / "docs" / f).read_text() for f in ("app.js", "chart.js", "control.js", "engine.js"))
+        app = "".join((ROOT / "docs" / f).read_text() for f in ("app.js", "chart.js", "control.js", "engine.js", "slow.js"))
         for word in ("innerHTML", "eval(", "method:", "Authorization", "dispatches", "token"):
             self.assertNotIn(word, app)
         for f in re.findall(r'(?:href|src)="([\w.-]+\.\w+)(?:\?v=\d+)?"', (ROOT / "docs" / "index.html").read_text()):

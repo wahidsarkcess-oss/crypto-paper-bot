@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from backtest import files as F
-from bot import hands, records, trial
+from bot import hands, records, slow, trial
 from risk.approve import allowed_rules, is_approved
 from risk.settings import load as load_settings
 
@@ -98,6 +98,14 @@ def watching(root):
             "trades": trades[-KEEP_TRADES:][::-1]}
 
 
+def slow_rule(root):
+    """The slow Bitcoin rule's own account. A fault in it must not take the rest of the page down."""
+    try:
+        return slow.for_page(root)
+    except Exception as e:
+        return {"now": None, "broken": f"{type(e).__name__}: {e}"[:200]}
+
+
 def tests(root):
     """How each rule did: its chosen setting on the older prices, then on the unseen ones."""
     rules = {}
@@ -126,7 +134,7 @@ def collect(root, now_ms) -> dict:
     night = head.removeprefix("# Brief, ") or None
     desk, bot = account(root, s, log)
     return {"made": F.when(now_ms), "account": desk, "trial": on_trial(root), "watch": watching(root), "tests": tests(root),
-            "chart": records.for_page(root),
+            "chart": records.for_page(root), "slow": slow_rule(root),
             "limits": {"risk_per_trade": s.risk_per_trade, "max_open_trades": s.max_open_trades,
                        "daily_loss_stop": s.daily_loss_stop, "markets": list(s.markets)},
             "runs": {"bot": {"last": bot, "error": last_error(log, False, bot)},

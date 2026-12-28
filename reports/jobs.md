@@ -16,4 +16,5 @@
 | Live chart with replay and practice money in `docs/` | Lead | built, tested on made-up prices, online since Dec 28 2026 |
 | Paper trial of the three watched rules, although they failed | Lead | running since Dec 28 2026, started by the owner |
 | Owner's controls for the paper trades, on the dashboard | Lead | online since Dec 28 2026, tested on made-up prices and orders |
+| Slow Bitcoin rule beside just holding Bitcoin, own pretend money | Paper bot | running from Dec 28 2026, terms in `reports/slow-plan.md` |
 | Allow a rule to trade on paper | You | later, only if one passes |

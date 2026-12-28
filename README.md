@@ -10,6 +10,7 @@ login and no keys.
 - The paper trial: once the owner starts it, three rules that failed their tests trade the paper
   account anyway, labelled as failed. See `HOW-TO.md`
 - `reports/watch.md`: three rules being watched on new prices, with no trades
+- `reports/slow-plan.md`: a slow Bitcoin rule compared with just holding Bitcoin, on new prices, not proven
 - `reports/`: every idea, test and paper trade, good or bad
 
 Nothing here is financial advice, and a paper result is not a promise of profit.

@@ -206,3 +206,15 @@ button:disabled, input:disabled { opacity: .45; }
 a.go { display: flex; align-items: center; justify-content: center; padding: 0 12px; text-align: center; text-decoration: none; }
 .go.sell { background: #b3262b; }
 .past { padding: 10px 0; border-top: 1px solid var(--line); }
+
+/* The slow Bitcoin rule */
+.facts.two { grid-template-columns: 1fr 1fr; }
+.facts.two dd { font-size: 1.375rem; }
+.key { display: inline-block; width: 14px; height: 3px; margin: 0 6px 4px 0; border-radius: 2px; background: var(--accent); }
+.key.hold { background: var(--soft); }
+.chart .path.hold { stroke: var(--soft); }
+.chart .end.hold { fill: var(--soft); }
+.gap { margin: 12px 0 4px; }
+.more-row { margin-top: 10px; align-items: center; }
+p + h3 { margin-top: 14px; }
+.card > h3 + p { margin-top: 4px; }

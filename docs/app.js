@@ -1,14 +1,14 @@
 // Paper Bot dashboard. It reads one file of the bot's own records, fetched from the project each
 // time the page opens. It holds no key and can't change the bot by itself: the controls in
 // control.js write an order that the owner submits on GitHub.
-// The chart page is in chart.js, and the sums behind it in engine.js.
+// The slow Bitcoin rule's page is in slow.js. The chart page is in chart.js, and the sums behind it in engine.js.
 "use strict";
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
 // The timer asks for a run every 4 hours, but GitHub often starts late and can skip one.
 const LIMITS = { bot: { late: 10 * HOUR, stopped: 24 * HOUR }, night: { late: 36 * HOUR, stopped: 48 * HOUR } };
 const COINS = { BTC: "Bitcoin", ETH: "Ethereum" };
-const TITLES = { home: "Paper Bot", chart: "Chart", trades: "Trades", rules: "Watched rules", tests: "Tests" };
+const TITLES = { home: "Paper Bot", chart: "Chart", trades: "Trades", rules: "Watched rules", tests: "Tests", slow: "Slow Bitcoin rule" };
 const SAVED = "paper-bot-records";
 
 const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
@@ -200,6 +200,7 @@ function home(now) {
     quiet ? el("div", null, el("h2", null, "Trades"), quiet) : el("div", null, el("h2", null, "Trades"),
       el("a.card.rowlink", { href: "#trades" }, el("div.between", null, el("span", null, `${plural(openNow.length, "open trade")}, ${data.account.closed_count.toLocaleString("en-US")} finished`), chevron()),
         el("div.soft.small", null, "Close a trade, set where it sells, pause or stop the bot"))),
+    ...Slow.card(),
     w ? el("div", null, el("h2", null, "Progress of the watched rules"),
       el("div.card.list", null, w.rules.map((r) => {
         const p = progress(r), a = answer(r);
@@ -294,14 +295,14 @@ function tests() {
 }
 
 // ---------------------------------------------------------------- drawing and loading
-const VIEWS = { home, chart: () => Chart.view(), trades, rules, tests };
+const VIEWS = { home, chart: () => Chart.view(), trades, rules, tests, slow: (now) => Slow.view(now) };
 const current = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "home");
 
 function draw() {
   const name = current(), main = document.getElementById("main");
   document.getElementById("title").textContent = TITLES[name];
   for (const a of document.querySelectorAll(".tabs a")) {
-    if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.getAttribute("href") === "#" + (name === "slow" ? "home" : name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   if (!data) return;
   try {

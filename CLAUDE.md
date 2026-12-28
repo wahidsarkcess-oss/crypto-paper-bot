@@ -41,6 +41,7 @@ That file is the only place settings live. Never copy the numbers elsewhere.
 - `python3 -m backtest.backtest [rule]`: the strict test. A rule gets one run on the unseen prices, ever.
 - `python3 -m bot.night` and `python3 -m bot.runner`: the night shift and one paper-bot run.
 - `python3 -m tests.luck 15`: how often luck alone passes.
+- `python3 -m bot.slow`: one check of the slow Bitcoin rule. Its terms are fixed, so don't change `bot/slow.py`.
 - After the Skeptic answers, add a row to `reports/verdicts.csv`: rule,date,verdict,reason (PASS or KILL).
 - Never run `bot.owner` or `risk.approve`, and never edit `risk/allowed_rules.txt`. Those are the owner's.
 - Never open an issue that starts with `Bot order`. That is how the owner gives orders, see `HOW-TO.md`.

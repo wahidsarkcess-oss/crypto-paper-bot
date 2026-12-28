@@ -102,6 +102,20 @@ paper money anyway, by themselves, so you can see the bot work. Expect losses.
 The button adds `risk/paper_trial.json`, which holds the three rules' settings and fingerprints.
 If that file or anything else in `risk/` changes later, no new trade opens until you approve it.
 
+## The slow Bitcoin rule
+
+On the dashboard's **Home**, under **Slow Bitcoin rule**. Tap it to see why it holds what it holds.
+
+- It holds Bitcoin while the price is above its 200-day average, and cash while it's below. One quarter
+  of the money is chosen again each Monday.
+- It has its own pretend $1,000. A second $1,000 just holds Bitcoin, to compare with.
+- **It is not proven.** The final answer comes on Dec 24 2029, with a look each December before that.
+- **Pause buying** and **Stop everything** don't touch it. To end it, ask Claude.
+- It is only a comparison. It doesn't let the rule onto the bot's own $1,000, which still needs the five
+  things below.
+
+The terms, fixed before it started, are in `reports/slow-plan.md`. Its record is `reports/slow.json`.
+
 ## Before a rule can trade on paper outside the trial
 
 All five must be true: it passed the tests, the Skeptic said PASS, its file has not changed
