@@ -1,10 +1,31 @@
 {
- "made": "2026-12-27 23:55",
+ "made": "2026-12-28 00:06",
  "account": {
   "start": 1000.0,
-  "equity": 1000.0,
+  "equity": 999.6264122906556,
   "started": "2026-12-24 22:00",
-  "open": [],
+  "open": [
+   {
+    "rule": "month_trend",
+    "coin": "BTC",
+    "opened": "2026-12-28 00:06",
+    "qty": 0.0019833408850670462,
+    "entry": 49165.746629999994,
+    "stop": 46787.44166811025,
+    "price": 49116.63,
+    "pnl": -0.19492745585183968
+   },
+   {
+    "rule": "month_trend",
+    "coin": "ETH",
+    "opened": "2026-12-28 00:06",
+    "qty": 0.05664603730764767,
+    "entry": 1577.7761999999998,
+    "stop": 1494.090441081745,
+    "price": 1576.2,
+    "pnl": -0.17866025349260894
+   }
+  ],
   "closed": [],
   "closed_count": 0,
   "history": [
@@ -51,13 +72,24 @@
    [
     "2026-12-27 20:38",
     1000.0
+   ],
+   [
+    "2026-12-28 00:06",
+    999.63
    ]
   ],
   "stopped": false,
-  "limits_approved": false,
+  "limits_approved": true,
   "rules_in_use": []
  },
- "trial": null,
+ "trial": {
+  "started": "2026-12-28 00:06",
+  "rules": [
+   "breakout",
+   "month_trend",
+   "surge"
+  ]
+ },
  "watch": {
   "start": "2026-12-25 00:00",
   "final": "2029-12-25 00:00",
@@ -410,7 +442,7 @@
  },
  "runs": {
   "bot": {
-   "last": "2026-12-27 20:38",
+   "last": "2026-12-28 00:06",
    "error": null
   },
   "night": {
