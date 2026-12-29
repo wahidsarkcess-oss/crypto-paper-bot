@@ -83,3 +83,7 @@
 2026-12-29 12:25 BTC: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-29 12:25 ETH: no fresh funding (fapi.binance.com did not answer (HTTP 451))
 2026-12-29 12:25 checked 3 new candle(s), 3 rule(s) in use, 3 of them on trial, 0 fill(s), account $996.57
+2026-12-29 22:12 caught up on 2 candles
+2026-12-29 22:12 BTC: no fresh funding (fapi.binance.com did not answer (HTTP 451))
+2026-12-29 22:12 ETH: no fresh funding (fapi.binance.com did not answer (HTTP 451))
+2026-12-29 22:12 checked 2 new candle(s), 3 rule(s) in use, 3 of them on trial, 0 fill(s), account $995.57
