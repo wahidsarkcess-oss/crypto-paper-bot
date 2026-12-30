@@ -1,3 +1,4 @@
 rule,number,coin,bought,sold,bought_at,sold_at,result_r,result_usd,why_sold
 month_trend,1,ETH,2026-12-25 04:00,2026-12-26 08:00,1566.53,1566.34,-0.030,-0.149,rule says leave
 breakout,1,ETH,2026-12-25 12:00,2026-12-28 04:00,1611.79,1537.27,-1.000,-5.000,stop
+month_trend,2,ETH,2026-12-26 12:00,2026-12-30 00:00,1575.62,1536.22,-0.404,-2.020,rule says leave
