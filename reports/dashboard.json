@@ -1,5 +1,5 @@
 {
- "made": "2026-12-31 06:08",
+ "made": "2026-12-31 08:53",
  "account": {
   "start": 1000.0,
   "equity": 1008.176464694461,
@@ -174,8 +174,8 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": "2026-12-30 08:54",
-  "candles": 32,
+  "updated": "2026-12-31 08:53",
+  "candles": 38,
   "problems": [],
   "rules": [
    {
@@ -183,9 +183,9 @@
     "line": "Buy when the price closes above its recent high on busy trading; leave below its recent low.",
     "seen": {
      "closed": 1,
-     "open": 0,
-     "return_pct": -0.5000000000000004,
-     "t_stat": -1.8043712451817537,
+     "open": 2,
+     "return_pct": -0.5598612506447775,
+     "t_stat": -2.042450940800278,
      "looks": []
     }
    },
@@ -194,8 +194,8 @@
     "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that.",
     "seen": {
      "closed": 2,
-     "open": 1,
-     "return_pct": -0.36246361581108166,
+     "open": 2,
+     "return_pct": 0.40867970258833264,
      "t_stat": -1.159736373929746,
      "looks": []
     }
@@ -636,7 +636,7 @@
    "error": null
   },
   "night": {
-   "last": "2026-12-30 08:54",
+   "last": "2026-12-31 08:53",
    "error": null
   }
  }
