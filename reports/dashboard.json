@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01 01:22",
+ "made": "2027-01-01 09:10",
  "account": {
   "start": 1000.0,
   "equity": 995.558999727265,
@@ -180,18 +180,18 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": "2026-12-31 08:53",
-  "candles": 38,
+  "updated": "2027-01-01 09:10",
+  "candles": 44,
   "problems": [],
   "rules": [
    {
     "name": "breakout",
     "line": "Buy when the price closes above its recent high on busy trading; leave below its recent low.",
     "seen": {
-     "closed": 1,
-     "open": 2,
-     "return_pct": -0.5598612506447775,
-     "t_stat": -2.042450940800278,
+     "closed": 3,
+     "open": 0,
+     "return_pct": -1.494871505338058,
+     "t_stat": -1.5461191003323411,
      "looks": []
     }
    },
@@ -199,10 +199,10 @@
     "name": "month_trend",
     "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that.",
     "seen": {
-     "closed": 2,
-     "open": 2,
-     "return_pct": 0.40867970258833264,
-     "t_stat": -1.159736373929746,
+     "closed": 3,
+     "open": 1,
+     "return_pct": -0.16204923100605617,
+     "t_stat": -1.5778236525454088,
      "looks": []
     }
    },
@@ -219,6 +219,36 @@
    }
   ],
   "trades": [
+   {
+    "rule": "month_trend",
+    "coin": "BTC",
+    "bought": "2026-12-25 04:00",
+    "sold": "2027-01-01 04:00",
+    "bought_at": "49422.13",
+    "sold_at": "49175.36",
+    "result_usd": "-0.532",
+    "why_sold": "rule says leave"
+   },
+   {
+    "rule": "breakout",
+    "coin": "ETH",
+    "bought": "2026-12-31 04:00",
+    "sold": "2026-12-31 16:00",
+    "bought_at": "1646.71",
+    "sold_at": "1581.12",
+    "result_usd": "-4.974",
+    "why_sold": "stop"
+   },
+   {
+    "rule": "breakout",
+    "coin": "BTC",
+    "bought": "2026-12-31 04:00",
+    "sold": "2026-12-31 16:00",
+    "bought_at": "51179.24",
+    "sold_at": "49299.17",
+    "result_usd": "-4.975",
+    "why_sold": "stop"
+   },
    {
     "rule": "month_trend",
     "coin": "ETH",
@@ -647,7 +677,7 @@
    "error": null
   },
   "night": {
-   "last": "2026-12-31 08:53",
+   "last": "2027-01-01 09:10",
    "error": null
   }
  }
