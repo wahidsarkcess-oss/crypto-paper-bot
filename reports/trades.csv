@@ -4,3 +4,4 @@ time,side,price,size,fees,slippage,reason,coin,rule
 2026-12-31 06:08,BUY,51416.12,0.00227358,0.1169,0.1168,Buy when the price closes above its recent high on busy trading; leave below its recent low.,BTC,breakout
 2026-12-31 16:00,SELL,49299.17,0.00227358,0.1121,0.1122,stop,BTC,breakout
 2027-01-01 12:42,SELL,49390.18,0.00198334,0.0980,0.0981,rule says leave,BTC,month_trend
+2027-01-02 05:58,SELL,1525.67,0.05664604,0.0864,0.0865,rule says leave,ETH,month_trend
