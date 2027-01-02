@@ -1,13 +1,13 @@
 # Watching three rules on new prices
 
-**Last updated: 2027-01-01 09:10 UTC**
+**Last updated: 2027-01-02 08:43 UTC**
 
 This page is rewritten every night. If the date above is more than 2 days old, the watch has
 stopped: open **Actions**, then **Night shift**, and press **Run workflow**. If GitHub shows
 **Enable workflow**, press that first. No prices are lost.
 
 No trades are placed. Each rule is followed as if it had its own $1,000 from 2026-12-25 00:00 UTC.
-4-hour candles so far: 44.
+4-hour candles so far: 50.
 
 ## breakout
 
@@ -16,16 +16,16 @@ Buy when the price closes above its recent high on busy trading; leave below its
 - **Answer: not yet.** Next look at 100 finished trades
 - Finished trades: 3, and 0 open
 - Result so far, after costs: -1.49%
-- t-stat so far: -1.55 (needs above 3 at a look)
+- t-stat so far: -1.53 (needs above 3 at a look)
 
 ## month_trend
 
 Buy when the price is above where it was weeks ago; leave when it drops back below that.
 
 - **Answer: not yet.** Next look at 100 finished trades
-- Finished trades: 3, and 1 open
-- Result so far, after costs: -0.16%
-- t-stat so far: -1.58 (needs above 3 at a look)
+- Finished trades: 4, and 0 open
+- Result so far, after costs: -0.45%
+- t-stat so far: -2.44 (needs above 3 at a look)
 
 ## surge
 

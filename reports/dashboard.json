@@ -1,5 +1,5 @@
 {
- "made": "2027-01-02 05:58",
+ "made": "2027-01-02 08:43",
  "account": {
   "start": 1000.0,
   "equity": 992.0803586778525,
@@ -185,8 +185,8 @@
   "look_every": 100,
   "money": 1000.0,
   "min_t": 3.0,
-  "updated": "2027-01-01 09:10",
-  "candles": 44,
+  "updated": "2027-01-02 08:43",
+  "candles": 50,
   "problems": [],
   "rules": [
    {
@@ -196,7 +196,7 @@
      "closed": 3,
      "open": 0,
      "return_pct": -1.494871505338058,
-     "t_stat": -1.5461191003323411,
+     "t_stat": -1.5295921831007329,
      "looks": []
     }
    },
@@ -204,10 +204,10 @@
     "name": "month_trend",
     "line": "Buy when the price is above where it was weeks ago; leave when it drops back below that.",
     "seen": {
-     "closed": 3,
-     "open": 1,
-     "return_pct": -0.16204923100605617,
-     "t_stat": -1.5778236525454088,
+     "closed": 4,
+     "open": 0,
+     "return_pct": -0.44600228749136495,
+     "t_stat": -2.4391277466108274,
      "looks": []
     }
    },
@@ -224,6 +224,16 @@
    }
   ],
   "trades": [
+   {
+    "rule": "month_trend",
+    "coin": "ETH",
+    "bought": "2026-12-30 08:00",
+    "sold": "2027-01-02 00:00",
+    "bought_at": "1576.57",
+    "sold_at": "1548.74",
+    "result_usd": "-1.759",
+    "why_sold": "rule says leave"
+   },
    {
     "rule": "month_trend",
     "coin": "BTC",
@@ -687,7 +697,7 @@
    "error": null
   },
   "night": {
-   "last": "2027-01-01 09:10",
+   "last": "2027-01-02 08:43",
    "error": null
   }
  }
